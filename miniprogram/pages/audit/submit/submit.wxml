@@ -1,0 +1,78 @@
+<view class="container">
+  <view class="order-info">
+    <view class="order-header">
+      <text class="order-no">订单号：{{orderInfo.order_no}}</text>
+      <text class="order-status">{{orderInfo.status_text}}</text>
+    </view>
+    
+    <view class="order-product">
+      <image class="product-image" src="{{orderInfo.product && orderInfo.product.images ? orderInfo.product.images[0] : (orderInfo.demand && orderInfo.demand.images ? orderInfo.demand.images[0] : '')}}" mode="aspectFill"></image>
+      <view class="product-info">
+        <text class="product-title">{{orderInfo.title}}</text>
+        <text class="product-description">{{orderInfo.description}}</text>
+        <text class="product-price">¥{{orderInfo.amount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="audit-form">
+    <view class="form-item">
+      <view class="form-label">审核类型</view>
+      <radio-group class="radio-group" bindchange="onAuditTypeChange">
+        <label class="radio-item">
+          <radio value="quality" checked="{{auditType === 'quality'}}" />质量审核
+        </label>
+        <label class="radio-item">
+          <radio value="completion" checked="{{auditType === 'completion'}}" />完成审核
+        </label>
+        <label class="radio-item">
+          <radio value="dispute" checked="{{auditType === 'dispute'}}" />纠纷审核
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">买家评分</view>
+      <view class="rating">
+        <van-rate value="{{buyerRating}}" bind:change="onBuyerRatingChange" />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">买家评价</view>
+      <textarea class="textarea" placeholder="请输入对买家的评价" value="{{buyerFeedback}}" bindinput="onBuyerFeedbackInput"></textarea>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">卖家评分</view>
+      <view class="rating">
+        <van-rate value="{{sellerRating}}" bind:change="onSellerRatingChange" />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">卖家评价</view>
+      <textarea class="textarea" placeholder="请输入对卖家的评价" value="{{sellerFeedback}}" bindinput="onSellerFeedbackInput"></textarea>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">证据图片</view>
+      <view class="image-upload">
+        <view class="image-list">
+          <block wx:for="{{evidenceImages}}" wx:key="index">
+            <view class="image-item">
+              <image class="uploaded-image" src="{{item}}" mode="aspectFill"></image>
+              <view class="remove-btn" bindtap="removeImage" data-index="{{index}}">✕</view>
+            </view>
+          </block>
+          <view class="upload-btn" wx:if="{{evidenceImages.length < 3}}" bindtap="chooseImage">
+            <text class="plus">+</text>
+            <text class="upload-text">上传图片</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <button class="submit-btn" bindtap="submitAudit">提交审核</button>
+  </view>
+</view>

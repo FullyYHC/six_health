@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="order-info">
+    <view class="order-header">
+      <text class="order-no">订单号：{{orderInfo.order_no}}</text>
+      <text class="order-status">{{orderInfo.status_text}}</text>
+    </view>
+    
+    <view class="order-product">
+      <image class="product-image" src="{{orderInfo.product && orderInfo.product.images ? orderInfo.product.images[0] : (orderInfo.demand && orderInfo.demand.images ? orderInfo.demand.images[0] : '')}}" mode="aspectFill"></image>
+      <view class="product-info">
+        <text class="product-title">{{orderInfo.title}}</text>
+        <text class="product-description">{{orderInfo.description}}</text>
+        <text class="product-price">¥{{orderInfo.amount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="review-form">
+    <view class="form-item">
+      <view class="form-label">评分</view>
+      <view class="rating">
+        <van-rate value="{{rating}}" bind:change="onRatingChange" />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">评价内容</view>
+      <textarea class="textarea" placeholder="请输入您的评价内容" value="{{content}}" bindinput="onContentInput"></textarea>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">上传图片</view>
+      <view class="image-upload">
+        <view class="image-list">
+          <block wx:for="{{images}}" wx:key="index">
+            <view class="image-item">
+              <image class="uploaded-image" src="{{item}}" mode="aspectFill"></image>
+              <view class="remove-btn" bindtap="removeImage" data-index="{{index}}">✕</view>
+            </view>
+          </block>
+          <view class="upload-btn" wx:if="{{images.length < 3}}" bindtap="chooseImage">
+            <text class="plus">+</text>
+            <text class="upload-text">上传图片</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <checkbox-group bindchange="onAnonymousChange">
+        <label class="checkbox-item">
+          <checkbox value="anonymous" checked="{{isAnonymous}}" />
+          <text class="checkbox-text">匿名评价</text>
+        </label>
+      </checkbox-group>
+    </view>
+
+    <button class="submit-btn" bindtap="submitReview">提交评价</button>
+  </view>
+</view>

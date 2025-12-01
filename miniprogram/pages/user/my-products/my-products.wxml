@@ -1,0 +1,42 @@
+<!-- pages/user/my-products/my-products.wxml -->
+<view class="page-container">
+  <!-- 状态筛选 -->
+  <scroll-view class="status-scroll" scroll-x>
+    <view class="status-container">
+      <block wx:for="{{statusOptions}}" wx:key="value">
+        <view class="status-item {{selectedStatus === index ? 'active' : ''}}" 
+              bindtap="selectStatus" 
+              data-index="{{index}}">
+          {{item.label}}
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+  
+  <!-- 商品列表 -->
+  <view class="product-list">
+    <block wx:for="{{productList}}" wx:key="id">
+      <view class="product-item card" bindtap="goToProductDetail" data-id="{{item.id}}">
+        <image src="{{item.images[0] || '../../../assets/images/default-product.png'}}" class="product-image"></image>
+        <view class="product-info">
+          <view class="product-title">{{item.title}}</view>
+          <view class="product-price">¥{{item.price_min}}-{{item.price_max}}</view>
+          <view class="product-status {{item.status}}">{{item.status_text}}</view>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 加载更多提示 -->
+    <view wx:if="{{loading}}" class="loading-more">加载中...</view>
+    <view wx:elif="{{!hasMore && productList.length > 0}}" class="no-more">没有更多了</view>
+    <view wx:elif="{{productList.length === 0}}" class="empty-list">暂无商品</view>
+  </view>
+  
+  <!-- 发布按钮 -->
+  <view class="publish-btn-container">
+    <button class="publish-btn" bindtap="publishProduct">
+      <image src="../../../assets/icons/add.png" class="add-icon"></image>
+      <text>发布商品</text>
+    </button>
+  </view>
+</view>

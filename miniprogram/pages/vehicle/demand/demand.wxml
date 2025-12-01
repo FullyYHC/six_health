@@ -1,0 +1,58 @@
+<!--pages/vehicle/demand/demand.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">载具保养</text>
+    <text class="subtitle">专业载具维护与保养服务</text>
+  </view>
+  
+  <view class="form-container">
+    <view class="form-item">
+      <text class="label">载具类型</text>
+      <picker bindchange="bindVehicleTypeChange" range="{{vehicleTypes}}">
+        <view class="picker">
+          {{selectedVehicleType ? selectedVehicleType : '请选择载具类型'}}
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">保养需求</text>
+      <textarea class="textarea" placeholder="请详细描述您的载具保养需求，如保养项目、故障现象等"></textarea>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">预算范围</text>
+      <view class="budget-range">
+        <input type="digit" class="budget-input" placeholder="最低预算" />
+        <text class="separator">-</text>
+        <input type="digit" class="budget-input" placeholder="最高预算" />
+      </view>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">预约时间</text>
+      <picker mode="date" bindchange="bindDateChange">
+        <view class="picker">
+          {{date ? date : '请选择预约日期'}}
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">紧急程度</text>
+      <radio-group class="radio-group" bindchange="bindUrgencyChange">
+        <label class="radio-item">
+          <radio value="low" />一般
+        </label>
+        <label class="radio-item">
+          <radio value="medium" />较急
+        </label>
+        <label class="radio-item">
+          <radio value="high" />紧急
+        </label>
+      </radio-group>
+    </view>
+    
+    <button class="submit-btn" bindtap="submitDemand">提交需求</button>
+  </view>
+</view>

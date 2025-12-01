@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="audit-info">
+    <view class="audit-header">
+      <text class="audit-title">审核详情</text>
+      <text class="audit-status {{auditInfo.status === 'approved' ? 'status-approved' : auditInfo.status === 'rejected' ? 'status-rejected' : 'status-pending'}}">
+        {{auditInfo.status === 'approved' ? '审核通过' : auditInfo.status === 'rejected' ? '审核拒绝' : '待审核'}}
+      </text>
+    </view>
+
+    <view class="audit-content">
+      <view class="info-item">
+        <text class="label">审核类型：</text>
+        <text class="value">{{auditInfo.audit_type === 'quality' ? '质量审核' : auditInfo.audit_type === 'completion' ? '完成审核' : '纠纷审核'}}</text>
+      </view>
+
+      <view class="info-item">
+        <text class="label">买家评分：</text>
+        <view class="rating">
+          <van-rate value="{{auditInfo.buyer_rating}}" readonly />
+        </view>
+      </view>
+
+      <view class="info-item">
+        <text class="label">买家评价：</text>
+        <text class="value">{{auditInfo.buyer_feedback}}</text>
+      </view>
+
+      <view class="info-item">
+        <text class="label">卖家评分：</text>
+        <view class="rating">
+          <van-rate value="{{auditInfo.seller_rating}}" readonly />
+        </view>
+      </view>
+
+      <view class="info-item">
+        <text class="label">卖家评价：</text>
+        <text class="value">{{auditInfo.seller_feedback}}</text>
+      </view>
+
+      <view class="info-item" wx:if="{{auditInfo.audit_result}}">
+        <text class="label">审核结果：</text>
+        <text class="value">{{auditInfo.audit_result}}</text>
+      </view>
+
+      <view class="info-item" wx:if="{{auditInfo.audit_time}}">
+        <text class="label">审核时间：</text>
+        <text class="value">{{auditInfo.audit_time}}</text>
+      </view>
+
+      <view class="image-list" wx:if="{{auditInfo.evidence_images && auditInfo.evidence_images.length > 0}}">
+        <text class="label">证据图片：</text>
+        <view class="images">
+          <block wx:for="{{auditInfo.evidence_images}}" wx:key="index">
+            <image class="image" src="{{item}}" mode="aspectFill"></image>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

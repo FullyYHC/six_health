@@ -1,0 +1,22 @@
+<!--pages/food/list/list.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">更多服务</text>
+  </view>
+  
+  <view class="services-grid">
+    <!-- 美食定制板块 -->
+    <view class="service-card" bindtap="goToFoodCustom">
+      <image class="service-icon" src="/assets/icons/food.png"></image>
+      <text class="service-title">美食定制</text>
+      <text class="service-desc">专属定制您的美味佳肴</text>
+    </view>
+    
+    <!-- 载具保养板块 -->
+    <view class="service-card" bindtap="goToVehicleMaintenance">
+      <image class="service-icon" src="/assets/icons/vehicle.png"></image>
+      <text class="service-title">载具保养</text>
+      <text class="service-desc">专业载具维护与保养服务</text>
+    </view>
+  </view>
+</view>

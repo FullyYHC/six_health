@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="header">
+    <text class="title">隐私政策</text>
+  </view>
+  
+  <view class="content">
+    <text class="privacy-text">{{content}}</text>
+  </view>
+</view>

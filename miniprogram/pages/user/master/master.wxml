@@ -1,0 +1,205 @@
+<!-- pages/user/master/master.wxml -->
+<view class="page-container">
+  <!-- 顶部导航栏 -->
+  <view class="custom-nav-bar">
+    <view class="nav-left" bindtap="navigateBack">
+      <image src="../../../assets/icons/right-arrow.png" class="back-icon"></image>
+    </view>
+    <view class="master-status {{userInfo.is_master ? 'verified' : 'unverified'}}">
+      <image src="../../../assets/icons/verify.png" class="status-icon"></image>
+      <text class="status-text">{{userInfo.is_master ? '已认证大师' : '未认证'}}</text>
+    </view>
+    
+    <view class="action-btn" wx:if="{{!isEditing}}" bindtap="toggleEdit">
+      <image src="../../../assets/icons/edit.png" class="edit-icon"></image>
+      <text>编辑资料</text>
+    </view>
+  </view>
+
+  <!-- 大师形象照片 -->
+  <view class="card">
+    <view class="section-title">大师形象照片</view>
+    <view class="master-photo-section">
+      <view class="master-photo-container" bindtap="chooseMasterPhoto">
+        <image wx:if="{{formData.master_photo}}" src="{{formData.master_photo}}" class="master-photo" mode="aspectFill" bindtap="previewImage" data-url="{{formData.master_photo}}"></image>
+        <view wx:else class="master-photo-placeholder">
+          <image src="../../../assets/icons/camera.png" class="camera-icon"></image>
+          <text class="upload-text">上传形象照</text>
+        </view>
+        <view wx:if="{{isEditing}}" class="photo-edit-hint">点击上传</view>
+      </view>
+      <view class="photo-tips">
+        <text>• 建议使用专业形象的正面照</text>
+        <text>• 能够体现您的专业特色</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 作品展示 -->
+  <view class="card">
+    <view class="section-title">
+      <text>作品展示</text>
+      <text class="subtitle">（3-5张代表作）</text>
+    </view>
+    <view class="work-photos-container">
+      <block wx:for="{{formData.work_photos}}" wx:key="index">
+        <view class="work-photo-item">
+          <image src="{{item}}" class="work-photo" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" data-urls="{{formData.work_photos}}"></image>
+          <view wx:if="{{isEditing}}" class="delete-btn" bindtap="deleteWorkPhoto" data-index="{{index}}">
+            <image src="../../../assets/icons/close.png" class="delete-icon"></image>
+          </view>
+        </view>
+      </block>
+      
+      <view wx:if="{{isEditing && formData.work_photos.length < 5}}" class="add-photo-btn" bindtap="chooseWorkPhotos">
+        <image src="../../../assets/icons/add.png" class="add-icon"></image>
+        <text class="add-text">添加作品</text>
+      </view>
+    </view>
+    <view wx:if="{{formData.work_photos.length === 0}}" class="empty-works">
+      <text>暂无作品照片，请添加您的代表作</text>
+    </view>
+  </view>
+
+  <!-- 个人资历 -->
+  <view class="card">
+    <view class="section-title">个人资历</view>
+    
+    <view class="form-item">
+      <view class="item-label required">专业职称</view>
+      <view wx:if="{{isEditing}}" class="picker-container">
+        <picker mode="selector" 
+                range="{{titleOptions}}" 
+                value="{{titleOptions.indexOf(formData.professional_title)}}"
+                bindchange="onPickerChange" data-field="professional_title">
+          <text class="picker-text {{!formData.professional_title ? 'placeholder' : ''}}">
+            {{formData.professional_title || '请选择专业职称'}}
+          </text>
+          <image src="../../../assets/icons/right-arrow.png" class="arrow-icon"></image>
+        </picker>
+      </view>
+      <text wx:else class="value-text">{{formData.professional_title || '未设置'}}</text>
+    </view>
+
+    <view class="form-item">
+      <view class="item-label required">从业年限</view>
+      <view wx:if="{{isEditing}}" class="input-container">
+        <input class="input-field" 
+               placeholder="如：5年、10年以上" 
+               value="{{formData.experience_years}}"
+               data-field="experience_years"
+               bindinput="onInput" />
+      </view>
+      <text wx:else class="value-text">{{formData.experience_years || '未设置'}}</text>
+    </view>
+
+    <view class="form-item">
+      <view class="item-label">教育背景</view>
+      <view wx:if="{{isEditing}}" class="input-container">
+        <input class="input-field" 
+               placeholder="如：XX烹饪学校" 
+               value="{{formData.education}}"
+               data-field="education"
+               bindinput="onInput" />
+      </view>
+      <text wx:else class="value-text">{{formData.education || '未设置'}}</text>
+    </view>
+  </view>
+
+  <!-- 个人简介与特色 -->
+  <view class="card">
+    <view class="section-title">个人简介与特色</view>
+    
+    <view class="form-item">
+      <view class="item-label required">重要简介</view>
+      <view wx:if="{{isEditing}}" class="textarea-container">
+        <textarea class="textarea-field" 
+                  placeholder="请详细介绍您的专业背景、主要成就、获得的荣誉等，至少20字" 
+                  value="{{formData.bio}}"
+                  data-field="bio"
+                  bindinput="onInput" 
+                  maxlength="500" />
+        <view class="input-counter">{{formData.bio.length}}/500</view>
+      </view>
+      <text wx:else class="value-text bio-text">{{formData.bio || '未设置'}}</text>
+      <text wx:if="{{errors.bio}}" class="error-text">{{errors.bio}}</text>
+    </view>
+
+    <view class="form-item">
+      <view class="item-label required">擅长领域</view>
+      <view wx:if="{{isEditing}}" class="input-container">
+        <input class="input-field" 
+               placeholder="请输入擅长领域，多个领域用逗号分隔" 
+               value="{{formData.specialties}}"
+               data-field="specialties"
+               bindinput="onSpecialtyInput" />
+      </view>
+      <text wx:else class="value-text">{{formData.specialties || '未设置'}}</text>
+      <text wx:if="{{errors.specialties}}" class="error-text">{{errors.specialties}}</text>
+    </view>
+
+    <view class="form-item">
+      <view class="item-label">风格特色</view>
+      <view wx:if="{{isEditing}}" class="picker-container">
+        <picker mode="selector" 
+                range="{{styleOptions}}" 
+                value="{{styleOptions.indexOf(formData.style)}}"
+                bindchange="onPickerChange" data-field="style">
+          <text class="picker-text {{!formData.style ? 'placeholder' : ''}}">
+            {{formData.style || '请选择风格特色'}}
+          </text>
+          <image src="../../../assets/icons/right-arrow.png" class="arrow-icon"></image>
+        </picker>
+      </view>
+      <text wx:else class="value-text">{{formData.style || '未设置'}}</text>
+    </view>
+  </view>
+
+  <!-- 联系信息 -->
+  <view class="card">
+    <view class="section-title">联系信息</view>
+    
+    <view class="form-item">
+      <view class="item-label">微信号</view>
+      <view wx:if="{{isEditing}}" class="input-container">
+        <input class="input-field" 
+               placeholder="微信号" 
+               value="{{formData.wechat}}"
+               data-field="wechat"
+               bindinput="onInput" />
+      </view>
+      <text wx:else class="value-text">{{formData.wechat || '未设置'}}</text>
+    </view>
+
+    <view class="form-item">
+      <view class="item-label">联系电话</view>
+      <view wx:if="{{isEditing}}" class="input-container">
+        <input class="input-field" 
+               placeholder="联系电话" 
+               value="{{formData.phone}}"
+               data-field="phone"
+               bindinput="onInput" />
+      </view>
+      <text wx:else class="value-text">{{formData.phone || '未设置'}}</text>
+    </view>
+
+    <view class="form-item">
+      <view class="item-label">所在地</view>
+      <view wx:if="{{isEditing}}" class="input-container">
+        <input class="input-field" 
+               placeholder="如：北京市朝阳区" 
+               value="{{formData.location}}"
+               data-field="location"
+               bindinput="onInput" />
+      </view>
+      <text wx:else class="value-text">{{formData.location || '未设置'}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section" wx:if="{{isEditing}}">
+    <button class="cancel-btn" bindtap="toggleEdit">取消</button>
+    <button class="save-btn" bindtap="saveMasterProfile">保存资料</button>
+  </view>
+</view>
+

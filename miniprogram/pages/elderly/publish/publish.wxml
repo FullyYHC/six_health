@@ -1,0 +1,45 @@
+<!--pages/elderly/publish/publish.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">发布商品</text>
+    <text class="subtitle">为银发群体提供优质的商品</text>
+  </view>
+  
+  <view class="form-container">
+    <view class="form-item">
+      <text class="label">商品名称</text>
+      <input class="input" placeholder="请输入商品名称" />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">商品描述</text>
+      <textarea class="textarea" placeholder="请输入商品详细描述"></textarea>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">价格</text>
+      <input class="input" type="digit" placeholder="请输入商品价格" />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">商品分类</text>
+      <picker bindchange="bindCategoryChange" range="{{categories}}">
+        <view class="picker">
+          {{selectedCategory ? selectedCategory : '请选择商品分类'}}
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">上传图片</text>
+      <view class="image-upload">
+        <view class="upload-box" bindtap="chooseImage">
+          <image class="upload-icon" src="/assets/icons/camera.png"></image>
+          <text class="upload-text">点击上传图片</text>
+        </view>
+      </view>
+    </view>
+    
+    <button class="submit-btn" bindtap="submitProduct">发布商品</button>
+  </view>
+</view>

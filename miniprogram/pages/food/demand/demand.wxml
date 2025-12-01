@@ -1,0 +1,44 @@
+<!--pages/food/demand/demand.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">美食定制</text>
+    <text class="subtitle">专属定制您的美味佳肴</text>
+  </view>
+  
+  <view class="form-container">
+    <view class="form-item">
+      <text class="label">定制需求</text>
+      <textarea class="textarea" placeholder="请详细描述您的美食定制需求，如口味偏好、食材要求、用餐场景等"></textarea>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">预算范围</text>
+      <view class="budget-range">
+        <input type="digit" class="budget-input" placeholder="最低预算" />
+        <text class="separator">-</text>
+        <input type="digit" class="budget-input" placeholder="最高预算" />
+      </view>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">用餐时间</text>
+      <picker mode="date" bindchange="bindDateChange">
+        <view class="picker">
+          {{date ? date : '请选择用餐日期'}}
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">用餐人数</text>
+      <input type="number" class="input" placeholder="请输入用餐人数" />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">特殊要求</text>
+      <textarea class="textarea" placeholder="如有特殊要求请在此说明，如过敏食材、座位安排等"></textarea>
+    </view>
+    
+    <button class="submit-btn" bindtap="submitDemand">提交需求</button>
+  </view>
+</view>

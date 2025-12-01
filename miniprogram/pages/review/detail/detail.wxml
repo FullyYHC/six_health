@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="reviews-container">
+    <view class="review-card" wx:if="{{reviews.buyer_review}}">
+      <view class="review-header">
+        <image class="avatar" src="{{reviews.buyer_review.reviewer.avatar}}" mode="aspectFill"></image>
+        <view class="user-info">
+          <text class="username">{{reviews.buyer_review.reviewer.nickname}}</text>
+          <view class="rating">
+            <van-rate value="{{reviews.buyer_review.rating}}" readonly />
+          </view>
+        </view>
+        <text class="time">{{reviews.buyer_review.created_at}}</text>
+      </view>
+      
+      <view class="review-content">
+        <text class="content">{{reviews.buyer_review.content}}</text>
+      </view>
+      
+      <view class="image-list" wx:if="{{reviews.buyer_review.images && reviews.buyer_review.images.length > 0}}">
+        <block wx:for="{{reviews.buyer_review.images}}" wx:key="index">
+          <image class="image" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}"></image>
+        </block>
+      </view>
+    </view>
+    
+    <view class="review-card" wx:if="{{reviews.seller_review}}">
+      <view class="review-header">
+        <image class="avatar" src="{{reviews.seller_review.reviewer.avatar}}" mode="aspectFill"></image>
+        <view class="user-info">
+          <text class="username">{{reviews.seller_review.reviewer.nickname}}</text>
+          <view class="rating">
+            <van-rate value="{{reviews.seller_review.rating}}" readonly />
+          </view>
+        </view>
+        <text class="time">{{reviews.seller_review.created_at}}</text>
+      </view>
+      
+      <view class="review-content">
+        <text class="content">{{reviews.seller_review.content}}</text>
+      </view>
+      
+      <view class="image-list" wx:if="{{reviews.seller_review.images && reviews.seller_review.images.length > 0}}">
+        <block wx:for="{{reviews.seller_review.images}}" wx:key="index">
+          <image class="image" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}"></image>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,83 @@
+<!--pages/elderly/list/list.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">银发专区</text>
+    <text class="subtitle">关爱长者，品质生活</text>
+  </view>
+  
+  <!-- 健康资讯 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">健康资讯</text>
+      <text class="more-link" bindtap="goToHealthInfo">更多 ></text>
+    </view>
+    <view class="info-list">
+      <view class="info-item" bindtap="viewInfoDetail">
+        <image class="info-image" src="/assets/images/health1.jpg"></image>
+        <view class="info-content">
+          <text class="info-title">秋季养生指南</text>
+          <text class="info-desc">老年人秋季保健要点</text>
+          <text class="info-time">2025-10-15</text>
+        </view>
+      </view>
+      
+      <view class="info-item" bindtap="viewInfoDetail">
+        <image class="info-image" src="/assets/images/health2.jpg"></image>
+        <view class="info-content">
+          <text class="info-title">合理膳食建议</text>
+          <text class="info-desc">老年人营养搭配指导</text>
+          <text class="info-time">2025-10-10</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 生活服务 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">生活服务</text>
+    </view>
+    <view class="services-grid">
+      <view class="service-item" bindtap="goToService">
+        <image class="service-icon" src="/assets/icons/medical.png"></image>
+        <text class="service-name">医疗陪护</text>
+      </view>
+      
+      <view class="service-item" bindtap="goToService">
+        <image class="service-icon" src="/assets/icons/housekeeping.png"></image>
+        <text class="service-name">家政服务</text>
+      </view>
+      
+      <view class="service-item" bindtap="goToService">
+        <image class="service-icon" src="/assets/icons/travel.png"></image>
+        <text class="service-name">旅游陪伴</text>
+      </view>
+      
+      <view class="service-item" bindtap="goToService">
+        <image class="service-icon" src="/assets/icons/entertainment.png"></image>
+        <text class="service-name">文娱活动</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 热门商品 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">热门商品</text>
+      <text class="more-link" bindtap="goToProducts">更多 ></text>
+    </view>
+    <view class="products-list">
+      <view class="product-item" bindtap="viewProduct">
+        <image class="product-image" src="/assets/images/product1.jpg"></image>
+        <text class="product-name">按摩椅</text>
+        <text class="product-price">¥2999</text>
+      </view>
+      
+      <view class="product-item" bindtap="viewProduct">
+        <image class="product-image" src="/assets/images/product2.jpg"></image>
+        <text class="product-name">血压计</text>
+        <text class="product-price">¥199</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,111 @@
+{
+  "pages": [
+    "miniprogram/pages/index/index",
+    "miniprogram/pages/snack/list/list",
+    "miniprogram/pages/snack/detail/detail",
+    "miniprogram/pages/snack/publish/publish",
+    "miniprogram/pages/snack/demand/demand",
+    "miniprogram/pages/elderly/list/list",
+    "miniprogram/pages/elderly/detail/detail",
+    "miniprogram/pages/elderly/publish/publish",
+    "miniprogram/pages/elderly/demand/demand",
+    "miniprogram/pages/food/list/list",
+    "miniprogram/pages/food/detail/detail",
+    "miniprogram/pages/food/publish/publish",
+    "miniprogram/pages/food/demand/demand",
+    "miniprogram/pages/vehicle/list/list",
+    "miniprogram/pages/vehicle/detail/detail",
+    "miniprogram/pages/vehicle/publish/publish",
+    "miniprogram/pages/vehicle/demand/demand",
+    "miniprogram/pages/order/list/list",
+    "miniprogram/pages/order/detail/detail",
+    "miniprogram/pages/order/confirm/confirm",
+    "miniprogram/pages/chat/list/list",
+    "miniprogram/pages/chat/room/room",
+    "miniprogram/pages/user/index/index",
+    "miniprogram/pages/user/profile/profile",
+    "miniprogram/pages/user/verify/verify",
+    "miniprogram/pages/user/master/master",
+    "miniprogram/pages/user/my-products/my-products",
+    "miniprogram/pages/user/my-demands/my-demands",
+    "miniprogram/pages/user/wallet/wallet",
+    "miniprogram/pages/auth/login/login",
+    "miniprogram/pages/audit/submit/submit",
+    "miniprogram/pages/audit/detail/detail",
+    "miniprogram/pages/review/submit/submit",
+    "miniprogram/pages/review/detail/detail",
+    "miniprogram/pages/search/result/result",
+    "miniprogram/pages/help/index/index",
+    "miniprogram/pages/help/agreement/agreement",
+    "miniprogram/pages/help/privacy/privacy"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "六味人生",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#3cc51f",
+    "borderStyle": "black",
+    "backgroundColor": "##ffffff",
+    "list": [
+      {
+        "pagePath": "miniprogram/pages/index/index",
+        "iconPath": "miniprogram/assets/icons/home.png",
+        "selectedIconPath": "miniprogram/assets/icons/home-active.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "miniprogram/pages/snack/list/list",
+        "iconPath": "miniprogram/assets/icons/snack.png",
+        "selectedIconPath": "miniprogram/assets/icons/snack-active.png",
+        "text": "零食"
+      },
+      {
+        "pagePath": "miniprogram/pages/elderly/list/list",
+        "iconPath": "miniprogram/assets/icons/elderly.png",
+        "selectedIconPath": "miniprogram/assets/icons/elderly-active.png",
+        "text": "银发"
+      },
+      {
+        "pagePath": "miniprogram/pages/food/list/list",
+        "iconPath": "miniprogram/assets/icons/food.png",
+        "selectedIconPath": "miniprogram/assets/icons/food-active.png",
+        "text": "美食"
+      },
+      {
+        "pagePath": "miniprogram/pages/vehicle/list/list",
+        "iconPath": "miniprogram/assets/icons/vehicle.png",
+        "selectedIconPath": "miniprogram/assets/icons/vehicle-active.png",
+        "text": "载具"
+      },
+      {
+        "pagePath": "miniprogram/pages/order/list/list",
+        "iconPath": "miniprogram/assets/icons/order.png",
+        "selectedIconPath": "miniprogram/assets/icons/order-active.png",
+        "text": "订单"
+      },
+      {
+        "pagePath": "miniprogram/pages/chat/list/list",
+        "iconPath": "miniprogram/assets/icons/chat.png",
+        "selectedIconPath": "miniprogram/assets/icons/chat-active.png",
+        "text": "消息"
+      },
+      {
+        "pagePath": "miniprogram/pages/user/index/index",
+        "iconPath": "miniprogram/assets/icons/user.png",
+        "selectedIconPath": "miniprogram/assets/icons/user-active.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "connectSocket": 10000,
+    "uploadFile": 10000,
+    "downloadFile": 10000
+  },
+  "debug": true
+}

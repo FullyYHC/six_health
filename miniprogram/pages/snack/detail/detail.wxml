@@ -1,0 +1,115 @@
+<!-- pages/snack/detail/detail.wxml -->
+<view class="page-container">
+  <!-- 商品图片 -->
+  <swiper class="product-swiper" indicator-dots autoplay>
+    <block wx:for="{{productDetail.images}}" wx:key="index">
+      <swiper-item>
+        <image src="{{item}}" class="swiper-image" bindtap="previewImage" data-src="{{item}}"></image>
+      </swiper-item>
+    </block>
+  </swiper>
+  
+  <!-- 商品信息 -->
+  <view class="product-info card">
+    <view class="product-title">{{productDetail.title}}</view>
+    <view class="product-price">¥{{productDetail.price_min}}-{{productDetail.price_max}}</view>
+    <view class="product-sales">已售{{productDetail.sales_count}}件</view>
+  </view>
+  
+  <!-- 卖家信息 -->
+  <view class="seller-info card" bindtap="goToSellerShop">
+    <image src="{{productDetail.seller.avatar || '../../../assets/icons/user.png'}}" class="seller-avatar"></image>
+    <view class="seller-details">
+      <view class="seller-name">{{productDetail.seller.nickname}}</view>
+      <view class="seller-stats">
+        <text class="stat-item">信用分: {{productDetail.seller.credit_score}}</text>
+        <text class="stat-item">成交量: {{productDetail.seller.sales_count}}</text>
+      </view>
+    </view>
+    <image src="../../../assets/icons/right-arrow.png" class="arrow-icon"></image>
+  </view>
+  
+  <!-- 商品详情 -->
+  <view class="product-detail card">
+    <view class="section-title">商品详情</view>
+    <view class="product-description">{{productDetail.description}}</view>
+    
+    <!-- 零食特有信息 -->
+    <view wx:if="{{productDetail.category === 'snack'}}">
+      <view class="detail-item">
+        <text class="detail-label">时代背景:</text>
+        <text>{{productDetail.detail.snack_info.era_background}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">地域特征:</text>
+        <text>{{productDetail.detail.snack_info.region}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">风味口感:</text>
+        <text>{{productDetail.detail.snack_info.flavor.join('、')}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">制作工艺:</text>
+        <text>{{productDetail.detail.snack_info.craft}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">原材料:</text>
+        <text>{{productDetail.detail.snack_info.ingredients.join('、')}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">保质期:</text>
+        <text>{{productDetail.detail.snack_info.shelf_life}}天</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">储存条件:</text>
+        <text>{{productDetail.detail.snack_info.storage_conditions}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 卖家其他商品 -->
+  <view class="other-products card">
+    <view class="section-title">卖家其他商品</view>
+    <scroll-view class="horizontal-scroll" scroll-x>
+      <view class="products-container">
+        <block wx:for="{{sellerProducts}}" wx:key="id">
+          <view class="product-card" bindtap="goToProductDetail" data-id="{{item.id}}">
+            <image src="{{item.images[0] || '../../../assets/images/default-product.png'}}" class="product-thumb"></image>
+            <view class="product-card-title">{{item.title}}</view>
+            <view class="product-card-price">¥{{item.price_min}}-{{item.price_max}}</view>
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+  
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="action-item" bindtap="toggleFavorite">
+      <image src="{{productDetail.is_favorited ? '../../../assets/icons/favorited.png' : '../../../assets/icons/favorite.png'}}" class="action-icon"></image>
+      <text>{{productDetail.is_favorited ? '已收藏' : '收藏'}}</text>
+    </view>
+    <view class="action-item" bindtap="contactSeller">
+      <image src="../../../assets/icons/chat.png" class="action-icon"></image>
+      <text>联系卖家</text>
+    </view>
+    <button class="buy-btn" bindtap="buyNow">立即购买</button>
+  </view>
+  
+  <!-- 联系卖家弹窗 -->
+  <view class="contact-popup" wx:if="{{showContactSeller}}">
+    <view class="contact-mask" bindtap="closeContactSeller"></view>
+    <view class="contact-content">
+      <view class="contact-header">
+        <text>联系卖家</text>
+        <image src="../../../assets/icons/close.png" class="close-icon" bindtap="closeContactSeller"></image>
+      </view>
+      <textarea class="message-input" 
+                placeholder="请输入您想对卖家说的话..." 
+                value="{{contactInfo.message}}"
+                data-field="message"
+                bindinput="onContactInput" />
+      <button class="send-btn" bindtap="sendContactMessage">发送消息</button>
+    </view>
+  </view>
+</view>

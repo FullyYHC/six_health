@@ -1,0 +1,119 @@
+<!-- index.wxml -->
+<view class="page-container">
+  <!-- 顶部用户信息 -->
+  <view class="card flex flex-row align-center justify-between">
+    <view class="flex flex-row align-center" bindtap="goToUserCenter">
+      <image wx:if="{{userInfo.avatar}}" src="{{userInfo.avatar}}" class="user-avatar"></image>
+      <view wx:else class="user-avatar-placeholder"></view>
+      <view class="ml-20">
+        <view class="title">{{userInfo.nickname || '未登录'}}</view>
+        <view class="text-muted">欢迎使用六味人生</view>
+      </view>
+    </view>
+    <image src="../../assets/icons/right-arrow.png" class="arrow-icon"></image>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="card search-container">
+    <view class="search-box">
+      <image src="../../assets/icons/search.png" class="search-icon"></image>
+      <input 
+        class="search-input" 
+        placeholder="搜索商品或需求" 
+        value="{{searchKeyword}}" 
+        bindinput="onSearchInput" 
+        bindconfirm="onSearchConfirm"
+      />
+    </view>
+  </view>
+
+  <!-- 公告栏 -->
+  <view class="card announcement-container">
+    <image src="../../assets/icons/announcement.png" class="announcement-icon"></image>
+    <swiper 
+      class="announcement-swiper" 
+      vertical="true" 
+      autoplay="true" 
+      interval="5000" 
+      duration="1000" 
+      circular="true"
+    >
+      <block wx:for="{{announcements}}" wx:key="id">
+        <swiper-item>
+          <view class="announcement-item">
+            <text class="announcement-text">{{item.title}}</text>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="card flex flex-row justify-between">
+    <view class="stat-item text-center">
+      <view class="stat-number text-primary">{{statistics.totalProducts}}</view>
+      <view class="stat-label">商品</view>
+    </view>
+    <view class="stat-item text-center">
+      <view class="stat-number text-primary">{{statistics.totalDemands}}</view>
+      <view class="stat-label">需求</view>
+    </view>
+    <view class="stat-item text-center">
+      <view class="stat-number text-primary">{{statistics.totalOrders}}</view>
+      <view class="stat-label">订单</view>
+    </view>
+  </view>
+
+  <!-- 分类导航 -->
+  <view class="card">
+    <view class="title">服务分类</view>
+    <view class="category-grid">
+      <block wx:for="{{categories}}" wx:key="id">
+        <view class="category-item" bindtap="goToCategory" data-category="{{item.id}}">
+          <view class="category-icon" style="background-color: {{item.color}};">
+            <image src="{{item.icon}}" class="category-img"></image>
+          </view>
+          <view class="category-name">{{item.name}}</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 推荐商品 -->
+  <view class="card">
+    <view class="flex flex-row justify-between align-center mb-20">
+      <view class="title">热门商品</view>
+      <navigator url="/pages/snack/list/list" class="text-primary text-muted">更多 ></navigator>
+    </view>
+    <scroll-view scroll-x class="horizontal-scroll">
+      <view class="flex flex-row">
+        <block wx:for="{{featuredProducts}}" wx:key="id">
+          <view class="product-item" bindtap="goToProductDetail" data-id="{{item.id}}">
+            <image src="{{item.images[0] || '../../assets/images/default-product.png'}}" class="product-image"></image>
+            <view class="product-title">{{item.title}}</view>
+            <view class="product-price">¥{{item.price_min}}-{{item.price_max}}</view>
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 推荐需求 -->
+  <view class="card">
+    <view class="flex flex-row justify-between align-center mb-20">
+      <view class="title">最新需求</view>
+      <navigator url="/pages/snack/demand/list/list" class="text-primary text-muted">更多 ></navigator>
+    </view>
+    <view class="demand-list">
+      <block wx:for="{{featuredDemands}}" wx:key="id">
+        <view class="demand-item card mb-20" bindtap="goToDemandDetail" data-id="{{item.id}}">
+          <view class="demand-title">{{item.title}}</view>
+          <view class="flex flex-row justify-between mt-10">
+            <view class="text-muted">{{item.buyer_nickname}}</view>
+            <view class="text-primary">¥{{item.budget_min}}-{{item.budget_max}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

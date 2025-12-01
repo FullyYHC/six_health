@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="header">
+    <text class="title">帮助中心</text>
+    <text class="subtitle">您遇到问题了吗？这里可能有您需要的答案</text>
+  </view>
+
+  <view class="section">
+    <view class="section-title">常见问题</view>
+    <view class="faq-list">
+      <block wx:for="{{faqs}}" wx:key="id">
+        <view class="faq-item">
+          <view class="faq-question" bindtap="toggleFAQ" data-index="{{index}}">
+            <text class="question-text">{{item.question}}</text>
+            <image 
+              class="arrow-icon" 
+              src="{{activeIndex === index ? '../../../assets/icons/up-arrow.png' : '../../../assets/icons/down-arrow.png'}}"
+            ></image>
+          </view>
+          <view class="faq-answer" wx:if="{{activeIndex === index}}">
+            <text class="answer-text">{{item.answer}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">联系我们</view>
+    <view class="contact-list">
+      <view class="contact-item" bindtap="contactSupport">
+        <image class="contact-icon" src="../../../assets/icons/service.png"></image>
+        <text class="contact-text">在线客服</text>
+        <image class="arrow-icon" src="../../../assets/icons/right-arrow.png"></image>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">关于我们</view>
+    <view class="about-list">
+      <view class="about-item" bindtap="viewAgreement">
+        <text class="about-text">用户协议</text>
+        <image class="arrow-icon" src="../../../assets/icons/right-arrow.png"></image>
+      </view>
+      <view class="about-item" bindtap="viewPrivacy">
+        <text class="about-text">隐私政策</text>
+        <image class="arrow-icon" src="../../../assets/icons/right-arrow.png"></image>
+      </view>
+    </view>
+  </view>
+</view>

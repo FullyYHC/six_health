@@ -1,0 +1,149 @@
+/* pages/order/list/list.wxss */
+.type-switch {
+  display: flex;
+  margin: 20rpx;
+  padding: 20rpx;
+  border-radius: 10rpx;
+}
+
+.switch-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  font-size: 30rpx;
+  color: #666666;
+  border-radius: 10rpx;
+}
+
+.switch-item.active {
+  background-color: #07c160;
+  color: #ffffff;
+}
+
+.status-scroll {
+  white-space: nowrap;
+  padding: 20rpx;
+  background-color: #ffffff;
+  margin-bottom: 20rpx;
+}
+
+.status-container {
+  display: inline-block;
+}
+
+.status-item {
+  display: inline-block;
+  padding: 15rpx 30rpx;
+  margin-right: 20rpx;
+  background-color: #f5f5f5;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.status-item.active {
+  background-color: #07c160;
+  color: #ffffff;
+}
+
+.order-list {
+  padding-bottom: 20rpx;
+}
+
+.order-item {
+  margin: 20rpx;
+  padding: 30rpx;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.order-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order-status {
+  font-size: 24rpx;
+  padding: 5rpx 15rpx;
+  border-radius: 30rpx;
+  margin-left: 20rpx;
+}
+
+.order-status.pending_payment {
+  background-color: #fff2e8;
+  color: #ff9900;
+}
+
+.order-status.paid {
+  background-color: #e8f4ef;
+  color: #07c160;
+}
+
+.order-status.in_progress {
+  background-color: #e8f4ef;
+  color: #07c160;
+}
+
+.order-status.pending_review {
+  background-color: #e8f4ef;
+  color: #07c160;
+}
+
+.order-status.completed {
+  background-color: #e8f4ef;
+  color: #07c160;
+}
+
+.order-status.cancelled {
+  background-color: #ffe8e8;
+  color: #fa5151;
+}
+
+.order-status.refunded {
+  background-color: #f5f5f5;
+  color: #999999;
+}
+
+.order-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.order-amount {
+  font-size: 32rpx;
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.order-time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.order-parties {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.party-label {
+  color: #999999;
+}
+
+.loading-more, .no-more, .empty-list {
+  text-align: center;
+  padding: 30rpx;
+  font-size: 24rpx;
+  color: #999999;
+}

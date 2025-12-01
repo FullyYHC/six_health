@@ -1,0 +1,185 @@
+<!-- pages/snack/list/list.wxml -->
+<view class="page-container" bindtap="onBlankTap">
+  <!-- 顶部导航栏 -->
+  <view class="main-header">
+    <view class="header-title">六味零食 · 定制工坊</view>
+    <view class="header-subtitle">传统工艺 · 现代定制 · 匠心传承</view>
+  </view>
+
+  <!-- 三大功能入口 -->
+  <view class="function-entries">
+    <!-- 功能1：定制大师入口 -->
+    <view class="function-card master-card" bindtap="goToMasters">
+      <view class="card-header master-header">
+        <view class="header-icon master-icon">👨‍🍳</view>
+        <view class="header-text">
+          <text class="card-title">定制大师</text>
+          <text class="card-subtitle">匠心传承 · 专业定制</text>
+        </view>
+        <view class="badge-count">{{mastersList.length}}位大师</view>
+      </view>
+      
+      <view class="master-showcase">
+        <block wx:for="{{mastersList}}" wx:key="id" wx:for-index="index">
+          <view class="master-item {{index === 0 ? 'featured' : ''}}" bindtap="goToMasterDetail" data-master-id="{{item.id}}">
+            <image src="{{item.avatar}}" class="master-avatar" mode="aspectFill"></image>
+            <view class="master-info">
+              <text class="master-name">{{item.name}}</text>
+              <text class="master-title">{{item.title}}</text>
+              <text class="master-specialty">{{item.specialty}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+      
+      <view class="card-action">
+        <text class="action-text">查看全部定制大师</text>
+        <image src="../../../assets/icons/right-arrow.png" class="action-arrow"></image>
+      </view>
+    </view>
+
+    <!-- 功能2：定制用户入口 -->
+    <view class="function-card user-card" bindtap="goToCustomDemands">
+      <view class="card-header user-header">
+        <view class="header-icon user-icon">🎯</view>
+        <view class="header-text">
+          <text class="card-title">定制需求</text>
+          <text class="card-subtitle">个性定制 · 理想实现</text>
+        </view>
+        <view class="badge-count">{{customDemands.length}}个需求</view>
+      </view>
+      
+      <view class="demand-features">
+        <view class="feature-item">
+          <view class="feature-icon era-icon">🏛️</view>
+          <view class="feature-content">
+            <text class="feature-title">时代背景</text>
+            <text class="feature-desc">传统、现代、复古、国潮</text>
+          </view>
+        </view>
+        <view class="feature-item">
+          <view class="feature-icon region-icon">🗺️</view>
+          <view class="feature-content">
+            <text class="feature-title">地域特征</text>
+            <text class="feature-desc">北京、广东、江南、川味</text>
+          </view>
+        </view>
+        <view class="feature-item">
+          <view class="feature-icon memory-icon">🧸</view>
+          <view class="feature-content">
+            <text class="feature-title">儿时回忆</text>
+            <text class="feature-desc">童年味道、怀旧记忆</text>
+          </view>
+        </view>
+        <view class="feature-item">
+          <view class="feature-icon flavor-icon">👅</view>
+          <view class="feature-content">
+            <text class="feature-title">风味口感</text>
+            <text class="feature-desc">甜、咸、酸、辣、酥、脆</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="recent-demands">
+        <view class="section-title">最新定制需求</view>
+        <block wx:for="{{customDemands}}" wx:key="id">
+          <view class="demand-preview" bindtap="goToDemandDetail" data-demand-id="{{item.id}}">
+            <view class="demand-main">
+              <text class="demand-title">{{item.title}}</text>
+              <text class="demand-tags">{{item.era}} · {{item.region}} · {{item.flavors}}</text>
+            </view>
+            <view class="demand-meta">
+              <text class="demand-budget">¥{{item.budget}}</text>
+              <text class="demand-apply">{{item.apply_count}}人接单</text>
+            </view>
+          </view>
+        </block>
+      </view>
+      
+      <view class="card-action">
+        <text class="action-text">发布定制需求</text>
+        <image src="../../../assets/icons/add.png" class="action-arrow"></image>
+      </view>
+    </view>
+
+    <!-- 功能3：控制橱窗入口 -->
+    <view class="function-card window-card" bindtap="goToCustomWindow">
+      <view class="card-header window-header">
+        <view class="header-icon window-icon">🛍️</view>
+        <view class="header-text">
+          <text class="card-title">定制橱窗</text>
+          <text class="card-subtitle">大师佳作 · 精品展示</text>
+        </view>
+        <view class="badge-count">{{customProducts.length}}件商品</view>
+      </view>
+      
+      <!-- 筛选功能 -->
+      <view class="filter-section">
+        <scroll-view class="filter-scroll" scroll-x>
+          <view class="filter-tags">
+            <view class="filter-tag {{activeFilter.era === item ? 'active' : ''}}" 
+                  bindtap="selectEraFilter" 
+                  data-era="{{item}}"
+                  wx:for="{{filterOptions.era}}" 
+                  wx:key="index">{{item}}</view>
+            <view class="filter-tag {{activeFilter.region === item ? 'active' : ''}}" 
+                  bindtap="selectRegionFilter" 
+                  data-region="{{item}}"
+                  wx:for="{{filterOptions.region}}" 
+                  wx:key="index">{{item}}</view>
+            <view class="filter-tag {{activeFilter.flavor === item ? 'active' : ''}}" 
+                  bindtap="selectFlavorFilter" 
+                  data-flavor="{{item}}"
+                  wx:for="{{filterOptions.flavor}}" 
+                  wx:key="index">{{item}}</view>
+          </view>
+        </scroll-view>
+      </view>
+      
+      <!-- 商品展示 -->
+      <view class="custom-products-grid">
+        <block wx:for="{{customProducts}}" wx:key="id">
+          <view class="custom-product-card" bindtap="goToProductDetail" data-product-id="{{item.id}}">
+            <image src="{{item.image}}" class="product-image"></image>
+            <view class="product-overlay">
+              <view class="product-info">
+                <text class="product-title">{{item.title}}</text>
+                <view class="product-tags">
+                  <text class="product-tag">{{item.era}}</text>
+                  <text class="product-tag">{{item.region}}</text>
+                </view>
+                <view class="product-price">
+                  <text class="price">¥{{item.price}}</text>
+                  <view class="master-info">
+                    <image src="{{item.master_avatar}}" class="master-avatar-small"></image>
+                    <text class="master-name">{{item.master_name}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+      
+      <view class="card-action">
+        <text class="action-text">浏览全部定制商品</text>
+        <image src="../../../assets/icons/right-arrow.png" class="action-arrow"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速发布浮动按钮 -->
+  <view class="fab-container" catchtap="stopPropagation">
+    <view class="fab-main" catchtap="showPublishFab">
+      <image src="../../../assets/icons/add.png" class="fab-icon"></image>
+    </view>
+    <view class="fab-options {{showFabOptions ? 'show' : ''}}">
+      <view class="fab-option" catchtap="publishAsMaster">
+        <text class="fab-text">作为大师发布</text>
+      </view>
+      <view class="fab-option" catchtap="publishAsUser">
+        <text class="fab-text">发布定制需求</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,27 @@
+<!-- pages/chat/list/list.wxml -->
+<view class="page-container">
+  <!-- 会话列表 -->
+  <view class="conversation-list">
+    <block wx:for="{{conversationList}}" wx:key="id">
+      <view class="conversation-item card" bindtap="goToChatRoom" data-id="{{item.id}}" data-peer-user-id="{{item.peer_user.id}}">
+        <image src="{{item.peer_user.avatar || '../../../assets/icons/user.png'}}" class="user-avatar"></image>
+        <view class="conversation-content">
+          <view class="user-info">
+            <view class="user-name">{{item.peer_user.nickname}}</view>
+            <view class="message-time">{{item.last_message.send_time}}</view>
+          </view>
+          <view class="message-preview">
+            <text class="message-text">{{item.last_message.content}}</text>
+            <view class="unread-count" wx:if="{{item.unread_count > 0}}">{{item.unread_count}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 空状态 -->
+    <view wx:if="{{conversationList.length === 0 && !loading}}" class="empty-list">
+      <image src="../../../assets/icons/chat-empty.png" class="empty-icon"></image>
+      <view class="empty-text">暂无聊天记录</view>
+    </view>
+  </view>
+</view>

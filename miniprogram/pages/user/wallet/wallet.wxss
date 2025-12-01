@@ -1,0 +1,139 @@
+/* pages/user/wallet/wallet.wxss */
+.wallet-balance {
+  margin: 20rpx;
+  padding: 40rpx;
+  text-align: center;
+}
+
+.balance-title {
+  font-size: 28rpx;
+  color: #999999;
+  margin-bottom: 20rpx;
+}
+
+.balance-amount {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+}
+
+.balance-details {
+  margin-bottom: 40rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.detail-label {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.income {
+  color: #07c160;
+}
+
+.expense {
+  color: #fa5151;
+}
+
+.withdraw-btn {
+  background-color: #07c160;
+  color: #ffffff;
+  border-radius: 10rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+}
+
+.transaction-section {
+  margin: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+}
+
+.transaction-item {
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+.transaction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.transaction-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+  flex: 1;
+}
+
+.transaction-amount {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.transaction-amount.income {
+  color: #07c160;
+}
+
+.transaction-amount.expense {
+  color: #fa5151;
+}
+
+.transaction-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.transaction-time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.transaction-status {
+  font-size: 24rpx;
+  padding: 5rpx 15rpx;
+  border-radius: 30rpx;
+}
+
+.transaction-status.pending {
+  background-color: #fff2e8;
+  color: #ff9900;
+}
+
+.transaction-status.success {
+  background-color: #e8f4ef;
+  color: #07c160;
+}
+
+.transaction-status.failed {
+  background-color: #ffe8e8;
+  color: #fa5151;
+}
+
+.transaction-status.refunded {
+  background-color: #f5f5f5;
+  color: #999999;
+}
+
+.loading-more, .no-more, .empty-list {
+  text-align: center;
+  padding: 30rpx;
+  font-size: 24rpx;
+  color: #999999;
+}

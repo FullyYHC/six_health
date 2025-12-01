@@ -1,0 +1,45 @@
+<!--pages/elderly/detail/detail.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">秋季养生指南</text>
+    <view class="meta">
+      <text class="author">健康专家</text>
+      <text class="time">2025-10-15</text>
+    </view>
+  </view>
+  
+  <view class="content">
+    <image class="cover-image" src="/assets/images/health1.jpg"></image>
+    
+    <view class="article">
+      <text class="paragraph">
+        随着秋季的到来，气温逐渐转凉，空气也变得干燥。对于老年人来说，这个季节需要特别注意身体的调养和保健。
+      </text>
+      
+      <text class="paragraph">
+        一、饮食调养
+        秋季应以滋阴润燥为主，多吃梨、百合、银耳等润燥食物，少吃辛辣刺激性食物。
+      </text>
+      
+      <text class="paragraph">
+        二、起居调养
+        早睡早起，保证充足睡眠。适当增加衣物，注意保暖，防止受凉。
+      </text>
+      
+      <text class="paragraph">
+        三、运动保健
+        选择适合的运动方式，如散步、太极拳等，增强体质，提高免疫力。
+      </text>
+      
+      <text class="paragraph">
+        四、情志调节
+        保持心情愉悦，避免情绪波动过大，可适当参加一些娱乐活动。
+      </text>
+    </view>
+  </view>
+  
+  <view class="actions">
+    <button class="action-btn share-btn" bindtap="shareArticle">分享</button>
+    <button class="action-btn collect-btn" bindtap="collectArticle">收藏</button>
+  </view>
+</view>

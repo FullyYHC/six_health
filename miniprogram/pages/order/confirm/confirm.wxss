@@ -1,0 +1,84 @@
+/* pages/order/confirm/confirm.wxss */
+.form-container {
+  padding-bottom: 120rpx;
+}
+
+.form-section {
+  margin: 20rpx;
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+}
+
+.order-type {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.info-item {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.info-label {
+  width: 180rpx;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.price-text {
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+.item-label {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.item-label.required::before {
+  content: "* ";
+  color: #fa5151;
+}
+
+.input-field, .textarea-field {
+  border: 1rpx solid #e5e5e5;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+
+.textarea-field {
+  height: 200rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.error-text {
+  font-size: 24rpx;
+  color: #fa5151;
+  margin-top: 10rpx;
+}
+
+.confirm-section {
+  padding: 40rpx 20rpx;
+}
+
+.confirm-btn {
+  background-color: #07c160;
+  color: #ffffff;
+  border-radius: 10rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+}

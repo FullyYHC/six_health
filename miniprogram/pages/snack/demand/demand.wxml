@@ -1,0 +1,577 @@
+<!-- pages/snack/demand/demand.wxml -->
+<view class="page-container">
+  <!-- 顶部导航 -->
+  <view class="demand-header">
+    <view class="header-tabs">
+      <view class="header-tab {{demandType === 'quick' ? 'active' : ''}}" bindtap="switchDemandType" data-type="quick">
+        <text class="tab-text">快速发布</text>
+      </view>
+      <view class="header-tab {{demandType === 'detailed' ? 'active' : ''}}" bindtap="switchDemandType" data-type="detailed">
+        <text class="tab-text">详细定制</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="form-container" scroll-y>
+    <!-- 快速发布模式 -->
+    <view class="quick-publish-section" wx:if="{{demandType === 'quick'}}">
+      <!-- 基本信息 -->
+      <view class="form-section card">
+        <view class="section-header">
+          <view class="section-title">快速发布需求</view>
+          <view class="section-desc">简单描述您的需求，让卖家快速响应</view>
+        </view>
+        
+        <view class="form-item">
+          <view class="item-label required">需求标题</view>
+          <input class="input-field" 
+                 placeholder="例如：寻找传统手工绿豆糕" 
+                 value="{{title}}"
+                 data-field="title"
+                 bindinput="onInput" 
+                 maxlength="50" />
+          <view class="input-counter">{{title.length}}/50</view>
+          <view class="error-text" wx:if="{{errors.title}}">{{errors.title}}</view>
+        </view>
+        
+        <view class="form-item">
+          <view class="item-label required">需求描述</view>
+          <textarea class="textarea-field" 
+                    placeholder="简单描述您的口味偏好、数量需求等" 
+                    value="{{description}}"
+                    data-field="description"
+                    bindinput="onInput" 
+                    maxlength="300" />
+          <view class="input-counter">{{description.length}}/300</view>
+          <view class="error-text" wx:if="{{errors.description}}">{{errors.description}}</view>
+        </view>
+        
+        <!-- 快速标签选择 -->
+        <view class="form-item">
+          <view class="item-label">快速标签</view>
+          <view class="quick-tag-categories">
+            <view class="tag-category">
+              <view class="category-title">口味偏好</view>
+              <view class="tag-list">
+                <block wx:for="{{flavorTags}}" wx:key="index">
+                  <view class="quick-tag {{selectedTags.flavor.indexOf(item) > -1 ? 'selected' : ''}}" 
+                        bindtap="toggleQuickTag" 
+                        data-category="flavor"
+                        data-tag="{{item}}">
+                    {{item}}
+                  </view>
+                </block>
+              </view>
+            </view>
+            
+            <view class="tag-category">
+              <view class="category-title">功能特点</view>
+              <view class="tag-list">
+                <block wx:for="{{functionTags}}" wx:key="index">
+                  <view class="quick-tag {{selectedTags.function.indexOf(item) > -1 ? 'selected' : ''}}" 
+                        bindtap="toggleQuickTag" 
+                        data-category="function"
+                        data-tag="{{item}}">
+                    {{item}}
+                  </view>
+                </block>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 详细定制模式 -->
+    <view class="detailed-publish-section" wx:if="{{demandType === 'detailed'}}">
+      <!-- 基本信息 -->
+      <view class="form-section card">
+        <view class="section-header">
+          <view class="section-title">基本信息</view>
+          <view class="section-desc">详细描述您的定制需求</view>
+        </view>
+        
+        <view class="form-item">
+          <view class="item-label required">需求标题</view>
+          <input class="input-field" 
+                 placeholder="请输入需求标题" 
+                 value="{{title}}"
+                 data-field="title"
+                 bindinput="onInput" 
+                 maxlength="50" />
+          <view class="input-counter">{{title.length}}/50</view>
+          <view class="error-text" wx:if="{{errors.title}}">{{errors.title}}</view>
+        </view>
+        
+        <view class="form-item">
+          <view class="item-label required">需求描述</view>
+          <textarea class="textarea-field" 
+                    placeholder="请详细描述您的需求，包括使用场景、期望效果等" 
+                    value="{{description}}"
+                    data-field="description"
+                    bindinput="onInput" 
+                    maxlength="500" />
+          <view class="input-counter">{{description.length}}/500</view>
+          <view class="error-text" wx:if="{{errors.description}}">{{errors.description}}</view>
+        </view>
+        
+        <!-- 上传参考图片 -->
+        <view class="form-item">
+          <view class="item-label">参考图片</view>
+          <view class="image-upload-container">
+            <block wx:for="{{referenceImages}}" wx:key="index">
+              <view class="image-item">
+                <image src="{{item}}" class="uploaded-image" bindtap="previewImage" data-index="{{index}}"></image>
+                <view class="image-actions">
+                  <image src="../../../assets/icons/delete.png" class="delete-icon" bindtap="deleteImage" data-index="{{index}}"></image>
+                </view>
+              </view>
+            </block>
+            <view class="upload-btn" bindtap="chooseImage" wx:if="{{referenceImages.length < 6}}">
+              <image src="../../../assets/icons/add.png" class="add-icon"></image>
+              <view class="upload-text">上传参考图</view>
+            </view>
+          </view>
+          <view class="upload-tips">上传参考图片有助于卖家更好地理解您的需求</view>
+        </view>
+      </view>
+    
+      <!-- 零食专属需求（详细模式）-->
+      <view class="form-section card" wx:if="{{category === 'snack' && demandType === 'detailed'}}">
+        <view class="section-header">
+          <view class="section-title">零食定制需求</view>
+          <view class="section-desc">详细描述您对零食的特殊要求</view>
+        </view>
+        
+        <!-- 时代背景 -->
+        <view class="form-item">
+          <view class="item-label required">时代背景</view>
+          <view class="input-with-options">
+            <input class="input-field" 
+                   placeholder="如：清朝宫廷风味、80年代童年记忆、现代创新口味" 
+                   value="{{snackRequirements.era_background}}"
+                   data-field="snackRequirements.era_background"
+                   bindinput="onRequirementInput" />
+            <view class="era-options">
+              <block wx:for="{{eraOptions}}" wx:key="index">
+                <view class="era-option {{snackRequirements.era_background === item ? 'selected' : ''}}" 
+                      bindtap="selectEraOption" 
+                      data-era="{{item}}">
+                  <image src="../../../assets/icons/era-{{index + 1}}.png" class="era-icon"></image>
+                  <text class="era-name">{{item}}</text>
+                </view>
+              </block>
+            </view>
+          </view>
+          <view class="error-text" wx:if="{{errors.era_background}}">{{errors.era_background}}</view>
+        </view>
+        
+        <!-- 地域特征 -->
+        <view class="form-item">
+          <view class="item-label required">地域特征</view>
+          <view class="region-selector">
+            <view class="region-map">
+              <image src="../../../assets/icons/china-map.png" class="map-image"></image>
+            </view>
+            <view class="region-options">
+              <block wx:for="{{regionOptions}}" wx:key="index">
+                <view class="region-chip {{snackRequirements.region.indexOf(item) > -1 ? 'selected' : ''}}" 
+                      bindtap="toggleRegionOption" 
+                      data-region="{{item}}">
+                  {{item}}
+                </view>
+              </block>
+            </view>
+            <input class="input-field" 
+                   placeholder="或输入其他地域" 
+                   value="{{customRegion}}"
+                   bindinput="onCustomRegionInput" 
+                   bindconfirm="addCustomRegion" />
+          </view>
+          <view class="error-text" wx:if="{{errors.region}}">{{errors.region}}</view>
+        </view>
+        
+        <!-- 风味口感 -->
+        <view class="form-item">
+          <view class="item-label required">风味口感</view>
+          <view class="flavor-grid">
+            <view class="flavor-category" wx:for="{{flavorCategories}}" wx:key="name">
+              <view class="category-title">{{item.name}}</view>
+              <view class="flavor-items">
+                <block wx:for="{{item.flavors}}" wx:key="index" wx:for-item="flavor">
+                  <view class="flavor-item {{snackRequirements.flavor.indexOf(flavor) > -1 ? 'selected' : ''}}" 
+                        bindtap="toggleFlavorOption" 
+                        data-flavor="{{flavor}}">
+                    <image src="../../../assets/icons/flavor-{{index + 1}}.png" class="flavor-icon"></image>
+                    <text class="flavor-name">{{flavor}}</text>
+                  </view>
+                </block>
+              </view>
+            </view>
+          </view>
+          <view class="custom-flavor-input">
+            <input class="custom-input" 
+                   placeholder="自定义风味描述" 
+                   value="{{customFlavor}}"
+                   bindinput="onCustomFlavorInput" 
+                   bindconfirm="addCustomFlavor" />
+            <button class="add-custom-btn" bindtap="addCustomFlavor" wx:if="{{customFlavor}}">添加</button>
+          </view>
+          <view class="error-text" wx:if="{{errors.flavor}}">{{errors.flavor}}</view>
+        </view>
+        
+        <!-- 制作工艺 -->
+        <view class="form-item">
+          <view class="item-label">制作工艺要求</view>
+          <view class="craft-requirements">
+            <view class="craft-options">
+              <block wx:for="{{craftRequirements}}" wx:key="index">
+                <label class="craft-option">
+                  <checkbox value="{{item}}" checked="{{snackRequirements.craft.indexOf(item) > -1}}" bindchange="toggleCraftOption" data-craft="{{item}}" />
+                  <view class="craft-option-content">
+                    <image src="../../../assets/icons/craft-{{index + 1}}.png" class="craft-icon"></image>
+                    <text class="craft-name">{{item}}</text>
+                  </view>
+                </label>
+              </block>
+            </view>
+            <textarea class="custom-craft-textarea" 
+                      placeholder="或详细描述您的制作工艺要求" 
+                      value="{{snackRequirements.custom_craft}}"
+                      data-field="snackRequirements.custom_craft"
+                      bindinput="onRequirementInput" />
+          </view>
+        </view>
+        
+        <!-- 原材料要求 -->
+        <view class="form-item">
+          <view class="item-label required">原材料要求</view>
+          <view class="material-section">
+            <view class="material-preferences">
+              <block wx:for="{{materialPreferences}}" wx:key="name">
+                <view class="preference-group">
+                  <view class="preference-title">{{item.title}}</view>
+                  <view class="preference-options">
+                    <block wx:for="{{item.options}}" wx:key="index" wx:for-item="option">
+                      <view class="preference-option {{snackRequirements.materials[item.name] === option ? 'selected' : ''}}" 
+                            bindtap="selectMaterialPreference" 
+                            data-category="{{item.name}}"
+                            data-option="{{option}}">
+                        {{option}}
+                      </view>
+                    </block>
+                  </view>
+                </view>
+              </block>
+            </view>
+            
+            <!-- 原材料清单 -->
+            <view class="material-list">
+              <view class="list-title">指定原材料（可选）</view>
+              <view class="material-tags">
+                <block wx:for="{{specificMaterials}}" wx:key="index">
+                  <view class="material-tag {{snackRequirements.ingredients.indexOf(item) > -1 ? 'selected' : ''}}" 
+                        bindtap="toggleSpecificMaterial" 
+                        data-material="{{item}}">
+                    {{item}}
+                  </view>
+                </block>
+              </view>
+              <input class="custom-material-input" 
+                     placeholder="添加特定原材料要求" 
+                     value="{{customMaterial}}"
+                     bindinput="onCustomMaterialInput" 
+                     bindconfirm="addCustomMaterial" />
+            </view>
+          </view>
+          <view class="error-text" wx:if="{{errors.ingredients}}">{{errors.ingredients}}</view>
+        </view>
+        
+        <!-- 包装要求 -->
+        <view class="form-item">
+          <view class="item-label">包装要求</view>
+          <view class="packaging-options">
+            <view class="packaging-category">
+              <view class="category-title">包装样式</view>
+              <view class="packaging-styles">
+                <block wx:for="{{packagingStyles}}" wx:key="index">
+                  <view class="packaging-style {{snackRequirements.packaging.style === item ? 'selected' : ''}}" 
+                        bindtap="selectPackagingStyle" 
+                        data-style="{{item}}">
+                    <image src="../../../assets/icons/package-{{index + 1}}.png" class="package-icon"></image>
+                    <text class="package-name">{{item}}</text>
+                  </view>
+                </block>
+              </view>
+            </view>
+            
+            <view class="custom-packaging-input">
+              <textarea class="textarea-field" 
+                        placeholder="详细描述包装要求，如礼盒设计、标签内容等" 
+                        value="{{snackRequirements.packaging.custom}}"
+                        data-field="snackRequirements.packaging.custom"
+                        bindinput="onRequirementInput" />
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 预算信息 -->
+    <view class="form-section card">
+      <view class="section-header">
+        <view class="section-title">预算信息</view>
+        <view class="section-desc">设置您的预算范围</view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label required">预算区间</view>
+        <view class="budget-input-container">
+          <view class="budget-input-group">
+            <input class="budget-input" 
+                   placeholder="最低预算" 
+                   value="{{budgetMin}}"
+                   data-field="budgetMin"
+                   bindinput="onInput" 
+                   type="digit" />
+            <text class="budget-unit">元</text>
+          </view>
+          <view class="budget-separator">至</view>
+          <view class="budget-input-group">
+            <input class="budget-input" 
+                   placeholder="最高预算" 
+                   value="{{budgetMax}}"
+                   data-field="budgetMax"
+                   bindinput="onInput" 
+                   type="digit" />
+            <text class="budget-unit">元</text>
+          </view>
+        </view>
+        <view class="budget-tips">
+          <text>• 合理的预算有助于吸引更多优质卖家</text>
+          <text>• 可以在聊天中协商最终价格</text>
+        </view>
+        <view class="error-text" wx:if="{{errors.budgetMin || errors.budgetMax}}">
+          {{errors.budgetMin || errors.budgetMax}}
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">期望完成日期</view>
+        <view class="date-picker-container">
+          <picker mode="date" value="{{expectedDate}}" bindchange="onDateChange">
+            <view class="date-picker {{!expectedDate ? 'placeholder' : ''}}">
+              <image src="../../../assets/icons/calendar.png" class="date-icon"></image>
+              <text class="date-text">{{expectedDate || '请选择期望完成日期'}}</text>
+              <image src="../../../assets/icons/arrow-down.png" class="arrow-icon"></image>
+            </view>
+          </picker>
+        </view>
+        <view class="date-tips">选择一个合理的完成日期，有助于卖家安排生产</view>
+      </view>
+    </view>
+    
+    <!-- 联系方式 -->
+    <view class="form-section card">
+      <view class="section-header">
+        <view class="section-title">联系方式</view>
+        <view class="section-desc">方便卖家与您联系沟通</view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label required">联系电话</view>
+        <view class="phone-input-container">
+          <input class="input-field" 
+                 type="number" 
+                 placeholder="请输入手机号码" 
+                 value="{{contactInfo.phone}}"
+                 data-field="contactInfo.phone"
+                 bindinput="onContactInput" 
+                 maxlength="11" />
+          <view class="phone-options">
+            <label class="phone-option">
+              <checkbox checked="{{contactInfo.allow_sms}}" bindchange="toggleSmsContact" />
+              <text class="option-label">接收短信通知</text>
+            </label>
+          </view>
+        </view>
+        <view class="error-text" wx:if="{{errors.phone}}">{{errors.phone}}</view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">微信（选填）</view>
+        <input class="input-field" 
+               placeholder="请输入微信号，方便微信沟通" 
+               value="{{contactInfo.wechat}}"
+               data-field="contactInfo.wechat"
+               bindinput="onContactInput" />
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">联系时间偏好</view>
+        <view class="time-preferences">
+          <view class="time-option {{contactInfo.contact_time === 'morning' ? 'selected' : ''}}" 
+                bindtap="selectContactTime" 
+                data-time="morning">
+            <text class="time-text">上午 (9:00-12:00)</text>
+          </view>
+          <view class="time-option {{contactInfo.contact_time === 'afternoon' ? 'selected' : ''}}" 
+                bindtap="selectContactTime" 
+                data-time="afternoon">
+            <text class="time-text">下午 (14:00-18:00)</text>
+          </view>
+          <view class="time-option {{contactInfo.contact_time === 'evening' ? 'selected' : ''}}" 
+                bindtap="selectContactTime" 
+                data-time="evening">
+            <text class="time-text">晚上 (19:00-21:00)</text>
+          </view>
+          <view class="time-option {{contactInfo.contact_time === 'anytime' ? 'selected' : ''}}" 
+                bindtap="selectContactTime" 
+                data-time="anytime">
+            <text class="time-text">随时</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 附加要求 -->
+    <view class="form-section card" wx:if="{{demandType === 'detailed'}}">
+      <view class="section-header">
+        <view class="section-title">附加要求</view>
+        <view class="section-desc">其他特殊要求说明</view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">数量要求</view>
+        <view class="quantity-container">
+          <view class="quantity-input-group">
+            <input class="quantity-input" 
+                   type="number" 
+                   placeholder="数量" 
+                   value="{{snackRequirements.quantity}}"
+                   data-field="snackRequirements.quantity"
+                   bindinput="onRequirementInput" />
+            <picker mode="selector" range="{{quantityUnits}}" bindchange="onQuantityUnitChange">
+              <view class="quantity-unit-picker">
+                <text class="unit-text">{{quantityUnits[selectedUnitIndex] || '选择单位'}}</text>
+                <image src="../../../assets/icons/arrow-down.png" class="arrow-icon"></image>
+              </view>
+            </picker>
+          </view>
+          <view class="quantity-options">
+            <view class="quantity-preset {{snackRequirements.quantity_preset === 'small' ? 'selected' : ''}}" 
+                  bindtap="selectQuantityPreset" 
+                  data-preset="small">
+              <text class="preset-text">少量尝试</text>
+              <text class="preset-desc">适合品尝</text>
+            </view>
+            <view class="quantity-preset {{snackRequirements.quantity_preset === 'medium' ? 'selected' : ''}}" 
+                  bindtap="selectQuantityPreset" 
+                  data-preset="medium">
+              <text class="preset-text">中等数量</text>
+              <text class="preset-desc">家庭分享</text>
+            </view>
+            <view class="quantity-preset {{snackRequirements.quantity_preset === 'large' ? 'selected' : ''}}" 
+                  bindtap="selectQuantityPreset" 
+                  data-preset="large">
+              <text class="preset-text">大量采购</text>
+              <text class="preset-desc">批量订购</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">配送要求</view>
+        <view class="delivery-requirements">
+          <label class="delivery-option" wx:for="{{deliveryRequirements}}" wx:key="name">
+            <checkbox value="{{item.name}}" checked="{{snackRequirements.delivery.indexOf(item.name) > -1}}" bindchange="toggleDeliveryRequirement" data-requirement="{{item.name}}" />
+            <view class="delivery-option-content">
+              <image src="../../../assets/icons/delivery-{{index + 1}}.png" class="delivery-icon"></image>
+              <text class="delivery-name">{{item.label}}</text>
+            </view>
+          </label>
+          <view class="delivery-address" wx:if="{{snackRequirements.delivery.indexOf('delivery') > -1}}">
+            <input class="input-field" 
+                   placeholder="请输入收货地址" 
+                   value="{{snackRequirements.delivery_address}}"
+                   data-field="snackRequirements.delivery_address"
+                   bindinput="onRequirementInput" />
+          </view>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">特殊说明</view>
+        <textarea class="textarea-field" 
+                  placeholder="如有过敏原要求、宗教信仰要求、健康饮食要求等，请在此说明" 
+                  value="{{snackRequirements.special_notes}}"
+                  data-field="snackRequirements.special_notes"
+                  bindinput="onRequirementInput" 
+                  maxlength="300" />
+        <view class="input-counter">{{snackRequirements.special_notes.length}}/300</view>
+      </view>
+    </view>
+    
+    <!-- 零食特有需求 -->
+    <view class="form-section card" wx:if="{{category === 'snack'}}">
+      <view class="section-title">零食需求</view>
+      
+      <view class="form-item">
+        <view class="item-label required">时代背景</view>
+        <input class="input-field" 
+               placeholder="请输入时代背景" 
+               value="{{snackRequirements.era_background}}"
+               data-field="snackRequirements.era_background"
+               bindinput="onRequirementInput" />
+        <view class="error-text" wx:if="{{errors.era_background}}">{{errors.era_background}}</view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label required">地域特征</view>
+        <input class="input-field" 
+               placeholder="请输入地域特征" 
+               value="{{snackRequirements.region}}"
+               data-field="snackRequirements.region"
+               bindinput="onRequirementInput" />
+        <view class="error-text" wx:if="{{errors.region}}">{{errors.region}}</view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label required">风味口感</view>
+        <view class="tag-container">
+          <block wx:for="{{flavorOptions}}" wx:key="index">
+            <view class="tag-item {{snackRequirements.flavor.indexOf(item) > -1 ? 'selected' : ''}}" 
+                  bindtap="selectFlavor" 
+                  data-index="{{index}}">
+              {{item}}
+            </view>
+          </block>
+        </view>
+        <view class="error-text" wx:if="{{errors.flavor}}">{{errors.flavor}}</view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label required">数量要求</view>
+        <input class="input-field" 
+               placeholder="请输入数量要求" 
+               value="{{snackRequirements.quantity}}"
+               data-field="snackRequirements.quantity"
+               bindinput="onRequirementInput" />
+        <view class="error-text" wx:if="{{errors.quantity}}">{{errors.quantity}}</view>
+      </view>
+    </view>
+    
+    <!-- 发布按钮 -->
+    <view class="publish-section">
+      <view class="publish-tips">
+        <image src="../../../assets/icons/info.png" class="tips-icon"></image>
+        <text class="tips-text">发布需求后，卖家将在24小时内响应，请保持联系方式畅通</text>
+      </view>
+      <button class="publish-btn" bindtap="publishDemand">
+        <image src="../../../assets/icons/publish.png" class="btn-icon"></image>
+        <text>发布需求</text>
+      </button>
+    </view>
+  </scroll-view>
+</view>

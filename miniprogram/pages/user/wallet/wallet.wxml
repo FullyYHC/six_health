@@ -1,0 +1,51 @@
+<!-- pages/user/wallet/wallet.wxml -->
+<view class="page-container">
+  <!-- 钱包余额 -->
+  <view class="wallet-balance card">
+    <view class="balance-title">账户余额</view>
+    <view class="balance-amount">¥{{walletInfo.balance}}</view>
+    <view class="balance-details">
+      <view class="detail-item">
+        <text class="detail-label">冻结金额：</text>
+        <text>¥{{walletInfo.frozen_amount}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">总收入：</text>
+        <text class="income">¥{{walletInfo.total_income}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">总支出：</text>
+        <text class="expense">¥{{walletInfo.total_expense}}</text>
+      </view>
+    </view>
+    <button class="withdraw-btn" bindtap="withdraw">提现</button>
+  </view>
+  
+  <!-- 交易记录 -->
+  <view class="transaction-section">
+    <view class="section-title">交易记录</view>
+    <view class="transaction-list">
+      <block wx:for="{{transactionList}}" wx:key="id">
+        <view class="transaction-item card">
+          <view class="transaction-header">
+            <view class="transaction-title">{{item.title}}</view>
+            <view class="transaction-amount {{item.amount > 0 ? 'income' : 'expense'}}">
+              {{item.amount > 0 ? '+' : ''}}{{item.amount}}
+            </view>
+          </view>
+          <view class="transaction-footer">
+            <view class="transaction-time">{{item.created_at}}</view>
+            <view class="transaction-status {{item.payment_status}}">
+              {{item.payment_status_text}}
+            </view>
+          </view>
+        </view>
+      </block>
+      
+      <!-- 加载更多提示 -->
+      <view wx:if="{{loading}}" class="loading-more">加载中...</view>
+      <view wx:elif="{{!hasMore && transactionList.length > 0}}" class="no-more">没有更多了</view>
+      <view wx:elif="{{transactionList.length === 0}}" class="empty-list">暂无交易记录</view>
+    </view>
+  </view>
+</view>

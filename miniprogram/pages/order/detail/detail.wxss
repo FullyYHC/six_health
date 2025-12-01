@@ -1,0 +1,324 @@
+/* pages/order/detail/detail.wxss */
+.order-status {
+  margin: 20rpx;
+  padding: 30rpx;
+  text-align: center;
+}
+
+.status-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.status-text.pending_payment {
+  color: #ff9900;
+}
+
+.status-text.paid {
+  color: #07c160;
+}
+
+.status-text.in_progress {
+  color: #07c160;
+}
+
+.status-text.pending_review {
+  color: #07c160;
+}
+
+.status-text.completed {
+  color: #07c160;
+}
+
+.status-text.cancelled {
+  color: #fa5151;
+}
+
+.status-text.refunded {
+  color: #999999;
+}
+
+.order-no, .order-time {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 10rpx;
+}
+
+.buyer-info, .seller-info {
+  margin: 20rpx;
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+}
+
+.user-details {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.user-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.contact-item {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.contact-label {
+  width: 180rpx;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.order-info {
+  margin: 20rpx;
+  padding: 30rpx;
+}
+
+.info-item {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.info-label {
+  width: 180rpx;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.price-text {
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.order-timeline {
+  margin: 20rpx;
+  padding: 30rpx;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 30rpx;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15rpx;
+  top: 0;
+  bottom: 0;
+  width: 2rpx;
+  background-color: #e5e5e5;
+}
+
+.timeline-item {
+  display: flex;
+  margin-bottom: 40rpx;
+  position: relative;
+}
+
+.timeline-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background-color: #e5e5e5;
+  margin-right: 20rpx;
+  position: absolute;
+  left: -30rpx;
+  top: 10rpx;
+  z-index: 1;
+}
+
+.timeline-item.active .timeline-dot {
+  background-color: #07c160;
+}
+
+.timeline-content {
+  flex: 1;
+}
+
+.timeline-status {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.timeline-time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.action-section {
+  padding: 40rpx 20rpx;
+}
+
+/* 支付弹窗 */
+.pay-popup, .confirm-popup, .cancel-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.pay-mask, .confirm-mask, .cancel-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.pay-content, .confirm-content, .cancel-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.pay-header, .confirm-header, .cancel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  border-bottom: 1rpx solid #e5e5e5;
+}
+
+.close-icon {
+  width: 30rpx;
+  height: 30rpx;
+}
+
+.pay-info {
+  padding: 30rpx;
+}
+
+.pay-amount {
+  font-size: 32rpx;
+  color: #ff6600;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.pay-method {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.pay-btn, .confirm-btn, .cancel-btn {
+  background-color: #07c160;
+  color: #ffffff;
+  border-radius: 10rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+  margin: 30rpx;
+}
+
+.confirm-form, .cancel-form {
+  padding: 30rpx;
+  max-height: 70vh;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.item-label {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.item-label.required::before {
+  content: "* ";
+  color: #fa5151;
+}
+
+.textarea-field {
+  border: 1rpx solid #e5e5e5;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  height: 200rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.image-upload-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.image-item {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+  margin-right: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.uploaded-image {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 10rpx;
+}
+
+.delete-icon {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  width: 30rpx;
+  height: 30rpx;
+  background-color: #ffffff;
+  border-radius: 50%;
+}
+
+.upload-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 150rpx;
+  height: 150rpx;
+  border: 1rpx dashed #e5e5e5;
+  border-radius: 10rpx;
+}
+
+.add-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.upload-text {
+  font-size: 24rpx;
+  color: #999999;
+}

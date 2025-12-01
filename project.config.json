@@ -1,0 +1,33 @@
+{
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "uglifyFileName": false,
+    "enhance": true,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": false,
+    "minifyWXML": true,
+    "urlCheck": false
+  },
+  "request": [
+    "https://api.sixhealth.com"
+  ],
+  "socket": [
+    "wss://api.sixhealth.com"
+  ],
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "appid": "wxaef546b85d8e9c29",
+  "editorSetting": {},
+  "miniprogramRoot": "miniprogram/"
+}

@@ -1,0 +1,164 @@
+<!-- pages/order/detail/detail.wxml -->
+<view class="page-container">
+  <!-- 订单状态 -->
+  <view class="order-status card">
+    <view class="status-text {{orderDetail.status}}">{{orderDetail.status_text}}</view>
+    <view class="order-no">订单号：{{orderDetail.order_no}}</view>
+    <view class="order-time">创建时间：{{orderDetail.created_at}}</view>
+  </view>
+  
+  <!-- 买家信息 -->
+  <view class="buyer-info card">
+    <view class="section-title">买家信息</view>
+    <view class="user-details">
+      <image src="{{orderDetail.buyer.avatar || '../../../assets/icons/user.png'}}" class="user-avatar"></image>
+      <view class="user-name">{{orderDetail.buyer.nickname}}</view>
+    </view>
+    <view class="contact-info">
+      <view class="contact-item">
+        <text class="contact-label">联系电话：</text>
+        <text>{{orderDetail.buyer.phone}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 卖家信息 -->
+  <view class="seller-info card">
+    <view class="section-title">卖家信息</view>
+    <view class="user-details">
+      <image src="{{orderDetail.seller.avatar || '../../../assets/icons/user.png'}}" class="user-avatar"></image>
+      <view class="user-name">{{orderDetail.seller.nickname}}</view>
+    </view>
+    <view class="contact-info">
+      <view class="contact-item">
+        <text class="contact-label">联系电话：</text>
+        <text>{{orderDetail.seller.phone}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 订单信息 -->
+  <view class="order-info card">
+    <view class="section-title">订单信息</view>
+    <view class="info-item">
+      <text class="info-label">订单类型：</text>
+      <text>{{orderDetail.order_type === 'product' ? '商品订单' : '定制订单'}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">订单标题：</text>
+      <text>{{orderDetail.title}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">订单描述：</text>
+      <text>{{orderDetail.description}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">订单金额：</text>
+      <text class="price-text">¥{{orderDetail.amount}}</text>
+    </view>
+    <view class="info-item" wx:if="{{orderDetail.remark}}">
+      <text class="info-label">备注：</text>
+      <text>{{orderDetail.remark}}</text>
+    </view>
+  </view>
+  
+  <!-- 订单时间线 -->
+  <view class="order-timeline card">
+    <view class="section-title">订单进度</view>
+    <view class="timeline">
+      <block wx:for="{{orderDetail.timeline}}" wx:key="status">
+        <view class="timeline-item {{item.status === orderDetail.status ? 'active' : ''}}">
+          <view class="timeline-dot"></view>
+          <view class="timeline-content">
+            <view class="timeline-status">{{item.description}}</view>
+            <view class="timeline-time">{{item.time}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button class="secondary-btn" bindtap="contactPeer">联系对方</button>
+    <button class="primary-btn mt-20" wx:if="{{orderDetail.status === 'pending_payment'}}" bindtap="showPayPopup">立即支付</button>
+    <button class="primary-btn mt-20" wx:elif="{{orderDetail.status === 'paid' || orderDetail.status === 'in_progress'}}" bindtap="showConfirmPopup">确认完成</button>
+    <button class="secondary-btn mt-20" wx:if="{{orderDetail.status === 'pending_payment' || orderDetail.status === 'paid'}}" bindtap="showCancelPopup">取消订单</button>
+  </view>
+  
+  <!-- 支付弹窗 -->
+  <view class="pay-popup" wx:if="{{showPayPopup}}">
+    <view class="pay-mask" bindtap="closePayPopup"></view>
+    <view class="pay-content">
+      <view class="pay-header">
+        <text>确认支付</text>
+        <image src="../../../assets/icons/close.png" class="close-icon" bindtap="closePayPopup"></image>
+      </view>
+      <view class="pay-info">
+        <view class="pay-amount">支付金额：¥{{orderDetail.amount}}</view>
+        <view class="pay-method">支付方式：微信支付</view>
+      </view>
+      <button class="pay-btn" bindtap="payOrder">确认支付</button>
+    </view>
+  </view>
+  
+  <!-- 确认完成弹窗 -->
+  <view class="confirm-popup" wx:if="{{showConfirmPopup}}">
+    <view class="confirm-mask" bindtap="closeConfirmPopup"></view>
+    <view class="confirm-content">
+      <view class="confirm-header">
+        <text>确认完成</text>
+        <image src="../../../assets/icons/close.png" class="close-icon" bindtap="closeConfirmPopup"></image>
+      </view>
+      <scroll-view class="confirm-form" scroll-y>
+        <view class="form-item">
+          <view class="item-label">完成证明图片</view>
+          <view class="image-upload-container">
+            <block wx:for="{{confirmInfo.evidence_images}}" wx:key="index">
+              <view class="image-item">
+                <image src="{{item}}" class="uploaded-image" bindtap="previewEvidenceImage" data-index="{{index}}"></image>
+                <image src="../../../assets/icons/delete.png" class="delete-icon" bindtap="deleteEvidenceImage" data-index="{{index}}"></image>
+              </view>
+            </block>
+            <view class="upload-btn" bindtap="chooseEvidenceImage" wx:if="{{confirmInfo.evidence_images.length < 3}}">
+              <image src="../../../assets/icons/add.png" class="add-icon"></image>
+              <view class="upload-text">上传图片</view>
+            </view>
+          </view>
+        </view>
+        
+        <view class="form-item">
+          <view class="item-label">服务反馈</view>
+          <textarea class="textarea-field" 
+                    placeholder="请输入您的服务反馈..." 
+                    value="{{confirmInfo.feedback}}"
+                    data-field="feedback"
+                    bindinput="onConfirmInput" />
+        </view>
+      </scroll-view>
+      <button class="confirm-btn" bindtap="confirmOrder">确认完成</button>
+    </view>
+  </view>
+  
+  <!-- 取消订单弹窗 -->
+  <view class="cancel-popup" wx:if="{{showCancelPopup}}">
+    <view class="cancel-mask" bindtap="closeCancelPopup"></view>
+    <view class="cancel-content">
+      <view class="cancel-header">
+        <text>取消订单</text>
+        <image src="../../../assets/icons/close.png" class="close-icon" bindtap="closeCancelPopup"></image>
+      </view>
+      <view class="cancel-form">
+        <view class="form-item">
+          <view class="item-label required">取消原因</view>
+          <textarea class="textarea-field" 
+                    placeholder="请输入取消原因..." 
+                    value="{{cancelInfo.reason}}"
+                    data-field="reason"
+                    bindinput="onCancelInput" />
+        </view>
+      </view>
+      <button class="cancel-btn" bindtap="cancelOrder">确认取消</button>
+    </view>
+  </view>
+</view>

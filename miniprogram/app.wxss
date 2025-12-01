@@ -1,0 +1,723 @@
+/**app.wxss**/
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  box-sizing: border-box;
+}
+
+/* 全局样式 */
+.page-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 20rpx;
+  box-sizing: border-box;
+}
+
+/* 通用卡片样式 */
+.card {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  margin: 20rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 通用按钮样式 */
+.primary-btn {
+  background: linear-gradient(135deg, #07c160 0%, #06ad56 100%);
+  color: #ffffff;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(7, 193, 96, 0.3);
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.primary-btn:active {
+  background: linear-gradient(135deg, #06ad56 0%, #059845 100%);
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(7, 193, 96, 0.3);
+}
+
+.primary-btn:disabled {
+  background: linear-gradient(135deg, #cccccc 0%, #bbbbbb 100%);
+  box-shadow: none;
+  transform: none;
+}
+
+.secondary-btn {
+  background-color: #ffffff;
+  color: #333333;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border: 2rpx solid #e5e5e5;
+  transition: all 0.3s ease;
+}
+
+.secondary-btn:active {
+  background-color: #f8f8f8;
+  border-color: #07c160;
+  color: #07c160;
+  transform: translateY(2rpx);
+}
+
+.tertiary-btn {
+  background-color: transparent;
+  color: #07c160;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  border: 2rpx solid #07c160;
+  transition: all 0.3s ease;
+}
+
+.tertiary-btn:active {
+  background-color: #07c160;
+  color: #ffffff;
+  transform: translateY(2rpx);
+}
+
+.outline-btn {
+  background-color: transparent;
+  color: #666666;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  text-align: center;
+  border: 1rpx solid #e5e5e5;
+  transition: all 0.3s ease;
+}
+
+.outline-btn:active {
+  background-color: #f5f5f5;
+  border-color: #07c160;
+  color: #07c160;
+}
+
+.text-btn {
+  background-color: transparent;
+  color: #07c160;
+  font-size: 28rpx;
+  height: auto;
+  line-height: 1.4;
+  padding: 12rpx 20rpx;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.text-btn:active {
+  background-color: rgba(7, 193, 96, 0.1);
+}
+
+/* 小按钮样式 */
+.small-btn {
+  background-color: #07c160;
+  color: #ffffff;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  padding: 0 24rpx;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.small-btn:active {
+  background-color: #06ad56;
+  transform: translateY(1rpx);
+}
+
+.small-btn.secondary {
+  background-color: #f5f5f5;
+  color: #666666;
+  border: 1rpx solid #e5e5e5;
+}
+
+.small-btn.secondary:active {
+  background-color: #e5e5e5;
+}
+
+/* 圆形按钮 */
+.round-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #07c160 0%, #06ad56 100%);
+  color: #ffffff;
+  border-radius: 50%;
+  width: 100rpx;
+  height: 100rpx;
+  box-shadow: 0 6rpx 20rpx rgba(7, 193, 96, 0.4);
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.round-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 12rpx rgba(7, 193, 96, 0.4);
+}
+
+.round-btn.secondary {
+  background: linear-gradient(135deg, #666666 0%, #555555 100%);
+  box-shadow: 0 4rpx 12rpx rgba(102, 102, 102, 0.3);
+}
+
+/* 悬浮按钮 */
+.fab {
+  position: fixed;
+  bottom: 40rpx;
+  right: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #07c160 0%, #06ad56 100%);
+  color: #ffffff;
+  border-radius: 50%;
+  width: 120rpx;
+  height: 120rpx;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.4);
+  transition: all 0.3s ease;
+  border: none;
+  z-index: 1000;
+}
+
+.fab:active {
+  transform: scale(0.95);
+  box-shadow: 0 6rpx 18rpx rgba(7, 193, 96, 0.4);
+}
+
+.fab.small {
+  width: 100rpx;
+  height: 100rpx;
+  box-shadow: 0 6rpx 20rpx rgba(7, 193, 96, 0.3);
+}
+
+/* 按钮组合 */
+.button-group {
+  display: flex;
+  gap: 20rpx;
+  margin: 30rpx 0;
+}
+
+.button-group .primary-btn,
+.button-group .secondary-btn {
+  flex: 1;
+}
+
+.button-group.vertical {
+  flex-direction: column;
+}
+
+/* 按钮图标 */
+.btn-with-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.btn-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.btn-icon.small {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.btn-icon.large {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 通用文字样式 */
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #666666;
+  margin-bottom: 10rpx;
+}
+
+.text-muted {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.text-primary {
+  color: #07c160;
+}
+
+.text-danger {
+  color: #fa5151;
+}
+
+/* 通用间距 */
+.mt-10 { margin-top: 10rpx; }
+.mt-20 { margin-top: 20rpx; }
+.mt-30 { margin-top: 30rpx; }
+.mb-10 { margin-bottom: 10rpx; }
+.mb-20 { margin-bottom: 20rpx; }
+.mb-30 { margin-bottom: 30rpx; }
+.ml-10 { margin-left: 10rpx; }
+.ml-20 { margin-left: 20rpx; }
+.mr-10 { margin-right: 10rpx; }
+.mr-20 { margin-right: 20rpx; }
+.p-20 { padding: 20rpx; }
+.pt-20 { padding-top: 20rpx; }
+.pb-20 { padding-bottom: 20rpx; }
+
+/* Flex布局 */
+.flex {
+  display: flex;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* 文字对齐 */
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* 边框 */
+.border-top {
+  border-top: 1rpx solid #e5e5e5;
+}
+
+.border-bottom {
+  border-bottom: 1rpx solid #e5e5e5;
+}
+
+.border-left {
+  border-left: 1rpx solid #e5e5e5;
+}
+
+.border-right {
+  border-right: 1rpx solid #e5e5e5;
+}
+
+/* 阴影效果 */
+.shadow-sm {
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+.shadow-md {
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.12);
+}
+
+.shadow-lg {
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.16);
+}
+
+/* 圆角 */
+.radius-sm {
+  border-radius: 8rpx;
+}
+
+.radius-md {
+  border-radius: 12rpx;
+}
+
+.radius-lg {
+  border-radius: 16rpx;
+}
+
+.radius-xl {
+  border-radius: 24rpx;
+}
+
+.radius-full {
+  border-radius: 50%;
+}
+
+/* 过渡动画 */
+.transition {
+  transition: all 0.3s ease;
+}
+
+.transition-fast {
+  transition: all 0.15s ease;
+}
+
+.transition-slow {
+  transition: all 0.5s ease;
+}
+
+/* 悬停效果 */
+.hover-scale:active {
+  transform: scale(0.98);
+}
+
+.hover-opacity:active {
+  opacity: 0.8;
+}
+
+.hover-shadow:active {
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 脉冲动画 */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* 呼吸动画 */
+@keyframes breathe {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.breathe {
+  animation: breathe 3s infinite;
+}
+
+/* 旋转动画 */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rotate {
+  animation: rotate 1s linear infinite;
+}
+
+/* 加载状态 */
+.loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20rpx;
+  height: 20rpx;
+  margin: -10rpx 0 0 -10rpx;
+  border: 2rpx solid transparent;
+  border-top: 2rpx solid #07c160;
+  border-radius: 50%;
+  animation: rotate 0.8s linear infinite;
+}
+
+/* 加载文本 */
+.loading-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  color: #666666;
+  font-size: 28rpx;
+}
+
+.loading-text::before {
+  content: '';
+  width: 24rpx;
+  height: 24rpx;
+  border: 2rpx solid #e5e5e5;
+  border-top: 2rpx solid #07c160;
+  border-radius: 50%;
+  animation: rotate 0.8s linear infinite;
+}
+
+/* 徽章样式 */
+.badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  background-color: #fa5151;
+  color: #ffffff;
+  font-size: 20rpx;
+  font-weight: 500;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.badge.success {
+  background-color: #07c160;
+}
+
+.badge.warning {
+  background-color: #ff9500;
+}
+
+.badge.info {
+  background-color: #10aeff;
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  font-size: 24rpx;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.tag.primary {
+  background-color: rgba(7, 193, 96, 0.1);
+  color: #07c160;
+  border: 1rpx solid rgba(7, 193, 96, 0.3);
+}
+
+.tag.secondary {
+  background-color: #f5f5f5;
+  color: #666666;
+  border: 1rpx solid #e5e5e5;
+}
+
+.tag.danger {
+  background-color: rgba(250, 81, 81, 0.1);
+  color: #fa5151;
+  border: 1rpx solid rgba(250, 81, 81, 0.3);
+}
+
+.tag.warning {
+  background-color: rgba(255, 149, 0, 0.1);
+  color: #ff9500;
+  border: 1rpx solid rgba(255, 149, 0, 0.3);
+}
+
+/* 步骤指示器 */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40rpx 20rpx;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.step-number {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+  color: #999999;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12rpx;
+  transition: all 0.3s ease;
+}
+
+.step.active .step-number {
+  background: linear-gradient(135deg, #07c160 0%, #06ad56 100%);
+  color: #ffffff;
+  box-shadow: 0 4rpx 12rpx rgba(7, 193, 96, 0.3);
+}
+
+.step.completed .step-number {
+  background-color: #07c160;
+  color: #ffffff;
+}
+
+.step-line {
+  flex: 1;
+  height: 2rpx;
+  background-color: #f0f0f0;
+  margin: 0 20rpx;
+  position: relative;
+  top: -30rpx;
+  transition: all 0.3s ease;
+}
+
+.step-line.completed {
+  background-color: #07c160;
+}
+
+.step-title {
+  font-size: 24rpx;
+  color: #666666;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.step.active .step-title,
+.step.completed .step-title {
+  color: #07c160;
+  font-weight: 500;
+}
+
+/* 表单输入增强 */
+.input-group {
+  position: relative;
+}
+
+.input-label {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.input-field {
+  width: 100%;
+  padding: 24rpx 30rpx;
+  background-color: #ffffff;
+  border: 2rpx solid #f0f0f0;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333333;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.input-field:focus {
+  border-color: #07c160;
+  box-shadow: 0 0 0 4rpx rgba(7, 193, 96, 0.1);
+}
+
+.input-field.error {
+  border-color: #fa5151;
+  box-shadow: 0 0 0 4rpx rgba(250, 81, 81, 0.1);
+}
+
+.input-error {
+  font-size: 24rpx;
+  color: #fa5151;
+  margin-top: 8rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.input-error::before {
+  content: '⚠';
+  font-size: 20rpx;
+}
+
+/* 开关组件优化 */
+.switch-container {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.switch-label {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.switch-desc {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 响应式设计适配 */
+.responsive-text-small {
+  font-size: 24rpx;
+}
+
+.responsive-text-normal {
+  font-size: 28rpx;
+}
+
+.responsive-text-large {
+  font-size: 32rpx;
+}
+
+/* 安全区域适配 */
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 横向滚动优化 */
+.scroll-x-smooth {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-x-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-x-hidden::-webkit-scrollbar {
+  display: none;
+}

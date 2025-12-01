@@ -1,0 +1,48 @@
+<!-- pages/user/my-demands/my-demands.wxml -->
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="status-filter">
+      <view class="filter-item {{status === '' ? 'active' : ''}}" data-status="" bindtap="switchStatus">全部</view>
+      <view class="filter-item {{status === 'pending' ? 'active' : ''}}" data-status="pending" bindtap="switchStatus">待接取</view>
+      <view class="filter-item {{status === 'matched' ? 'active' : ''}}" data-status="matched" bindtap="switchStatus">已匹配</view>
+      <view class="filter-item {{status === 'completed' ? 'active' : ''}}" data-status="completed" bindtap="switchStatus">已完成</view>
+      <view class="filter-item {{status === 'cancelled' ? 'active' : ''}}" data-status="cancelled" bindtap="switchStatus">已取消</view>
+    </view>
+  </view>
+
+  <!-- 需求列表 -->
+  <view class="demand-list">
+    <block wx:for="{{demandList}}" wx:key="id">
+      <view class="demand-item card" bindtap="goToDemandDetail" data-id="{{item.id}}">
+        <view class="demand-header">
+          <text class="demand-title">{{item.title}}</text>
+          <text class="demand-status {{item.status === 'pending' ? 'status-pending' : item.status === 'matched' ? 'status-matched' : item.status === 'completed' ? 'status-completed' : 'status-cancelled'}}">
+            {{item.status === 'pending' ? '待接取' : item.status === 'matched' ? '已匹配' : item.status === 'completed' ? '已完成' : '已取消'}}
+          </text>
+        </view>
+        <view class="demand-content">
+          <text class="demand-description">{{item.description}}</text>
+        </view>
+        <view class="demand-meta">
+          <text class="demand-budget">预算: ¥{{item.budget_min}}-{{item.budget_max}}</text>
+          <text class="demand-time">{{item.created_at}}</text>
+        </view>
+        <view class="demand-applicants">
+          <text class="applicant-count">{{item.apply_count}}人报名</text>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{demandList.length === 0 && !loading}}">
+      <image class="empty-icon" src="../../../assets/icons/empty.png"></image>
+      <text class="empty-text">暂无相关需求</text>
+    </view>
+  </view>
+
+  <!-- 发布按钮 -->
+  <view class="publish-btn" bindtap="publishDemand">
+    <text class="publish-text">+ 发布需求</text>
+  </view>
+</view>

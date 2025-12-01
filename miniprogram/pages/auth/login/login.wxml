@@ -1,0 +1,32 @@
+<!-- login.wxml -->
+<view class="page-container">
+  <view class="login-container">
+    <image src="../../../assets/images/logo.png" class="logo"></image>
+    <view class="app-name">六味人生</view>
+    <view class="app-desc">健康生活服务平台</view>
+    
+    <!-- 微信授权登录按钮 -->
+    <button 
+      wx:if="{{canIUseGetUserProfile}}" 
+      class="login-btn primary-btn"
+      bindtap="onGetUserProfile">
+      微信授权登录
+    </button>
+    
+    <!-- 兼容旧版本的登录按钮 -->
+    <button 
+      wx:else 
+      class="login-btn primary-btn"
+      open-type="getUserInfo"
+      bindgetuserinfo="onGetUserInfo">
+      微信授权登录
+    </button>
+    
+    <view class="agreement">
+      登录即表示您同意
+      <text class="agreement-link">《用户协议》</text>
+      和
+      <text class="agreement-link">《隐私政策》</text>
+    </view>
+  </view>
+</view>

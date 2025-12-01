@@ -1,0 +1,56 @@
+<!-- pages/order/list/list.wxml -->
+<view class="page-container">
+  <!-- 订单类型切换 -->
+  <view class="type-switch card">
+    <view class="switch-item {{orderType === 'buy' ? 'active' : ''}}" bindtap="switchOrderType" data-type="buy">
+      我购买的
+    </view>
+    <view class="switch-item {{orderType === 'sell' ? 'active' : ''}}" bindtap="switchOrderType" data-type="sell">
+      我卖出的
+    </view>
+  </view>
+  
+  <!-- 状态筛选 -->
+  <scroll-view class="status-scroll" scroll-x>
+    <view class="status-container">
+      <block wx:for="{{statusOptions}}" wx:key="value">
+        <view class="status-item {{selectedStatus === index ? 'active' : ''}}" 
+              bindtap="selectStatus" 
+              data-index="{{index}}">
+          {{item.label}}
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+  
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <block wx:for="{{orderList}}" wx:key="id">
+      <view class="order-item card" bindtap="goToOrderDetail" data-id="{{item.id}}">
+        <view class="order-header">
+          <view class="order-title">{{item.title}}</view>
+          <view class="order-status {{item.status}}">{{item.status_text}}</view>
+        </view>
+        <view class="order-info">
+          <view class="order-amount">¥{{item.amount}}</view>
+          <view class="order-time">{{item.created_at}}</view>
+        </view>
+        <view class="order-parties">
+          <view wx:if="{{orderType === 'buy'}}">
+            <text class="party-label">卖家：</text>
+            <text>{{item.seller.nickname}}</text>
+          </view>
+          <view wx:else>
+            <text class="party-label">买家：</text>
+            <text>{{item.buyer.nickname}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 加载更多提示 -->
+    <view wx:if="{{loading}}" class="loading-more">加载中...</view>
+    <view wx:elif="{{!hasMore && orderList.length > 0}}" class="no-more">没有更多了</view>
+    <view wx:elif="{{orderList.length === 0}}" class="empty-list">暂无订单</view>
+  </view>
+</view>

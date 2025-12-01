@@ -1,0 +1,240 @@
+<!-- pages/chat/room/room.wxml -->
+<view class="page-container">
+  <!-- 顶部信息栏 -->
+  <view class="chat-header">
+    <view class="header-left" bindtap="goBack">
+      <image src="../../../assets/icons/back.png" class="back-icon"></image>
+    </view>
+    <view class="header-center">
+      <view class="peer-info">
+        <image src="{{peerUser.avatar || '../../../assets/icons/user.png'}}" class="peer-avatar"></image>
+        <view class="peer-details">
+          <view class="peer-name">{{peerUser.nickname || '用户'}}</view>
+          <view class="peer-status {{peerUser.online ? 'online' : 'offline'}}">{{peerUser.online ? '在线' : '离线'}}</view>
+        </view>
+      </view>
+      <view class="product-context" wx:if="{{productInfo}}">
+        <image src="{{productInfo.images[0] || '../../../assets/images/default-product.png'}}" class="product-thumb"></image>
+        <view class="product-info">
+          <view class="product-title">{{productInfo.title}}</view>
+          <view class="product-price">¥{{productInfo.price_min}}-{{productInfo.price_max}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="header-right">
+      <view class="header-btn" bindtap="showMoreActions">
+        <image src="../../../assets/icons/more.png" class="more-icon"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 聊天记录 -->
+  <scroll-view class="chat-container" 
+               scroll-y 
+               scroll-top="{{scrollTop}}" 
+               bindscrolltoupper="onScrollToUpper"
+               enable-back-to-top>
+    <view class="message-list">
+      <block wx:for="{{messageList}}" wx:key="id">
+        <!-- 时间分隔线 -->
+        <view class="time-divider" wx:if="{{item.show_time}}">
+          <view class="time-text">{{item.formatted_time}}</view>
+        </view>
+        
+        <!-- 系统消息 -->
+        <view class="system-message" wx:if="{{item.type === 'system'}}">
+          <text class="system-text">{{item.content}}</text>
+        </view>
+        
+        <!-- 自己发送的消息 -->
+        <view class="message-item self" wx:elif="{{item.from_user_id === userInfo.id}}">
+          <view class="message-content {{item.msg_type === 'price_negotiation' ? 'price-content' : ''}}">
+            <!-- 文本消息 -->
+            <view class="text-message" wx:if="{{item.msg_type === 'text' || !item.msg_type}}">
+              <text class="message-text">{{item.content}}</text>
+              <view class="message-status">
+                <image src="../../../assets/icons/{{item.status === 'sent' ? 'sent' : 'sending'}}.png" class="status-icon"></image>
+              </view>
+            </view>
+            
+            <!-- 价格协商消息 -->
+            <view class="price-message" wx:if="{{item.msg_type === 'price_negotiation'}}">
+              <view class="price-negotiation-card">
+                <view class="negotiation-header">
+                  <text class="negotiation-title">价格协商</text>
+                  <view class="negotiation-status {{item.negotiation_status}}">
+                    {{item.negotiation_status === 'proposed' ? '提议' : item.negotiation_status === 'accepted' ? '已接受' : '已拒绝'}}
+                  </view>
+                </view>
+                <view class="negotiation-content">
+                  <view class="original-price">
+                    <text class="price-label">原价：</text>
+                    <text class="price-value">¥{{item.original_price}}</text>
+                  </view>
+                  <view class="negotiated-price">
+                    <text class="price-label">协商价：</text>
+                    <text class="price-value highlight">¥{{item.negotiated_price}}</text>
+                  </view>
+                  <text class="negotiation-reason" wx:if="{{item.reason}}">{{item.reason}}</text>
+                </view>
+                <view class="negotiation-actions" wx:if="{{item.from_user_id !== userInfo.id && item.negotiation_status === 'proposed'}}">
+                  <button class="accept-btn" bindtap="acceptPriceNegotiation" data-message-id="{{item.id}}">接受</button>
+                  <button class="reject-btn" bindtap="rejectPriceNegotiation" data-message-id="{{item.id}}">拒绝</button>
+                </view>
+              </view>
+            </view>
+            
+            <!-- 商品信息消息 -->
+            <view class="product-message" wx:if="{{item.msg_type === 'product_info'}}">
+              <view class="product-card">
+                <image src="{{item.product_info.images[0] || '../../../assets/images/default-product.png'}}" class="product-image"></image>
+                <view class="product-details">
+                  <view class="product-name">{{item.product_info.title}}</view>
+                  <view class="product-price-range">¥{{item.product_info.price_min}}-{{item.product_info.price_max}}</view>
+                  <text class="product-desc">{{item.product_info.description}}</text>
+                </view>
+              </view>
+            </view>
+            
+            <view class="message-time">{{item.send_time}}</view>
+          </view>
+          <image src="{{userInfo.avatar || '../../../assets/icons/user.png'}}" class="user-avatar"></image>
+        </view>
+        
+        <!-- 对方发送的消息 -->
+        <view class="message-item other" wx:else>
+          <image src="{{peerUser.avatar || '../../../assets/icons/user.png'}}" class="user-avatar"></image>
+          <view class="message-content {{item.msg_type === 'price_negotiation' ? 'price-content' : ''}}">
+            <!-- 文本消息 -->
+            <view class="text-message" wx:if="{{item.msg_type === 'text' || !item.msg_type}}">
+              <text class="message-text">{{item.content}}</text>
+            </view>
+            
+            <!-- 价格协商消息 -->
+            <view class="price-message" wx:if="{{item.msg_type === 'price_negotiation'}}">
+              <view class="price-negotiation-card">
+                <view class="negotiation-header">
+                  <text class="negotiation-title">价格协商</text>
+                  <view class="negotiation-status {{item.negotiation_status}}">
+                    {{item.negotiation_status === 'proposed' ? '提议' : item.negotiation_status === 'accepted' ? '已接受' : '已拒绝'}}
+                  </view>
+                </view>
+                <view class="negotiation-content">
+                  <view class="original-price">
+                    <text class="price-label">原价：</text>
+                    <text class="price-value">¥{{item.original_price}}</text>
+                  </view>
+                  <view class="negotiated-price">
+                    <text class="price-label">协商价：</text>
+                    <text class="price-value highlight">¥{{item.negotiated_price}}</text>
+                  </view>
+                  <text class="negotiation-reason" wx:if="{{item.reason}}">{{item.reason}}</text>
+                </view>
+                <view class="negotiation-actions" wx:if="{{item.from_user_id === userInfo.id && item.negotiation_status === 'proposed'}}">
+                  <view class="awaiting-response">等待对方回复...</view>
+                </view>
+              </view>
+            </view>
+            
+            <!-- 商品信息消息 -->
+            <view class="product-message" wx:if="{{item.msg_type === 'product_info'}}">
+              <view class="product-card">
+                <image src="{{item.product_info.images[0] || '../../../assets/images/default-product.png'}}" class="product-image"></image>
+                <view class="product-details">
+                  <view class="product-name">{{item.product_info.title}}</view>
+                  <view class="product-price-range">¥{{item.product_info.price_min}}-{{item.product_info.price_max}}</view>
+                  <text class="product-desc">{{item.product_info.description}}</text>
+                </view>
+              </view>
+            </view>
+            
+            <view class="message-time">{{item.send_time}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+  
+  <!-- 快捷操作栏 -->
+  <view class="quick-actions" wx:if="{{productInfo}}">
+    <view class="action-item" bindtap="showPriceNegotiation">
+      <image src="../../../assets/icons/chat.png" class="action-icon"></image>
+      <text class="action-label">价格协商</text>
+    </view>
+    <view class="action-item" bindtap="viewProductDetail">
+      <image src="../../../assets/icons/product-detail.png" class="action-icon"></image>
+      <text class="action-label">商品详情</text>
+    </view>
+    <view class="action-item" bindtap="createOrder">
+      <image src="../../../assets/icons/add.png" class="action-icon"></image>
+      <text class="action-label">立即下单</text>
+    </view>
+  </view>
+  
+  <!-- 输入区域 -->
+  <view class="input-section">
+    <view class="input-toolbar">
+      <view class="toolbar-btn" bindtap="showEmojis">
+        <image src="../../../assets/icons/emoji.png" class="toolbar-icon"></image>
+      </view>
+      <view class="toolbar-btn" bindtap="showImagePicker">
+        <image src="../../../assets/icons/image.png" class="toolbar-icon"></image>
+      </view>
+    </view>
+    <view class="input-container">
+      <input class="message-input" 
+             placeholder="请输入消息" 
+             value="{{messageContent}}"
+             bindinput="onInput"
+             bindconfirm="sendMessage" />
+      <button class="send-btn {{messageContent.trim() ? 'active' : ''}}" bindtap="sendMessage">发送</button>
+    </view>
+  </view>
+  
+  <!-- 价格协商弹窗 -->
+  <view class="price-negotiation-popup" wx:if="{{showPriceModal}}">
+    <view class="popup-mask" bindtap="hidePriceNegotiation"></view>
+    <view class="popup-content">
+      <view class="popup-header">
+        <view class="popup-title">价格协商</view>
+        <image src="../../../assets/icons/close.png" class="close-icon" bindtap="hidePriceNegotiation"></image>
+      </view>
+      
+      <view class="negotiation-form">
+        <view class="form-item">
+          <view class="item-label">当前价格区间</view>
+          <view class="current-price">
+            <text class="price-text">¥{{productInfo.price_min}}-{{productInfo.price_max}}</text>
+          </view>
+        </view>
+        
+        <view class="form-item">
+          <view class="item-label required">您的期望价格</view>
+          <view class="price-input-container">
+            <input class="price-input" 
+                   type="digit" 
+                   placeholder="请输入期望价格" 
+                   value="{{negotiationPrice}}"
+                   bindinput="onNegotiationPriceInput" />
+            <text class="price-unit">元</text>
+          </view>
+        </view>
+        
+        <view class="form-item">
+          <view class="item-label">协商理由（选填）</view>
+          <textarea class="reason-textarea" 
+                    placeholder="请输入协商理由，如批量购买、长期合作等" 
+                    value="{{negotiationReason}}"
+                    bindinput="onNegotiationReasonInput" 
+                    maxlength="200" />
+          <view class="input-counter">{{negotiationReason.length}}/200</view>
+        </view>
+      </view>
+      
+      <view class="popup-actions">
+        <button class="cancel-btn" bindtap="hidePriceNegotiation">取消</button>
+        <button class="confirm-btn" bindtap="submitPriceNegotiation">发送协商</button>
+      </view>
+    </view>
+  </view>
+</view>

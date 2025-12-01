@@ -1,0 +1,101 @@
+<!-- pages/snack/demand/list/list.wxml -->
+<view class="page-container">
+  <!-- 搜索栏 -->
+  <view class="search-section card">
+    <view class="search-box">
+      <image src="../../../../assets/icons/search.png" class="search-icon"></image>
+      <input class="search-input" 
+             placeholder="搜索需求" 
+             value="{{searchKeyword}}"
+             bindinput="onSearchInput"
+             bindconfirm="onSearch" />
+      <button class="search-btn" bindtap="onSearch">搜索</button>
+    </view>
+  </view>
+  
+  <!-- 筛选和排序 -->
+  <view class="filter-section card flex flex-row justify-between align-center">
+    <view class="filter-item" bindtap="showBudgetFilter">
+      <image src="../../../../assets/icons/filter.png" class="filter-icon"></image>
+      <text>筛选</text>
+    </view>
+    <view class="sort-item" bindtap="showSortOptions">
+      <image src="../../../../assets/icons/sort.png" class="sort-icon"></image>
+      <text>{{sortOptions[selectedSort].label}}</text>
+    </view>
+  </view>
+  
+  <!-- 需求列表 -->
+  <view class="demand-list">
+    <block wx:for="{{demandList}}" wx:key="id">
+      <view class="demand-item card" bindtap="goToDemandDetail" data-id="{{item.id}}">
+        <view class="demand-header">
+          <view class="demand-title">{{item.title}}</view>
+          <view class="demand-budget">¥{{item.budget_min}}-{{item.budget_max}}</view>
+        </view>
+        <view class="demand-description">{{item.description}}</view>
+        <view class="demand-footer">
+          <view class="demand-user">
+            <image src="{{item.buyer_avatar || '../../../../assets/icons/user.png'}}" class="user-avatar"></image>
+            <text class="user-name">{{item.buyer_nickname}}</text>
+          </view>
+          <view class="demand-date">{{item.created_at}}</view>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 加载更多提示 -->
+    <view wx:if="{{loading}}" class="loading-more">加载中...</view>
+    <view wx:elif="{{!hasMore && demandList.length > 0}}" class="no-more">没有更多了</view>
+    <view wx:elif="{{demandList.length === 0}}" class="empty-list">暂无需求</view>
+  </view>
+  
+  <!-- 发布按钮 -->
+  <view class="publish-btn-container">
+    <button class="publish-btn" bindtap="publishDemand">
+      <image src="../../../../assets/icons/add.png" class="add-icon"></image>
+      <text>发布需求</text>
+    </button>
+  </view>
+  
+  <!-- 预算筛选弹窗 -->
+  <view class="filter-popup" wx:if="{{showBudgetFilterPopup}}">
+    <view class="filter-mask" bindtap="hideFilterPopup"></view>
+    <view class="filter-content">
+      <view class="filter-title">预算筛选</view>
+      <view class="price-inputs">
+        <input class="price-input" 
+               placeholder="最低预算" 
+               value="{{budgetRange[0]}}"
+               data-index="0"
+               bindinput="onBudgetChange" />
+        <text class="price-separator">-</text>
+        <input class="price-input" 
+               placeholder="最高预算" 
+               value="{{budgetRange[1]}}"
+               data-index="1"
+               bindinput="onBudgetChange" />
+      </view>
+      <view class="filter-actions">
+        <button class="cancel-btn" bindtap="hideFilterPopup">取消</button>
+        <button class="confirm-btn" bindtap="confirmBudgetFilter">确定</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 排序弹窗 -->
+  <view class="sort-popup" wx:if="{{showSortPopup}}">
+    <view class="sort-mask" bindtap="hideSortPopup"></view>
+    <view class="sort-content">
+      <view class="sort-title">排序方式</view>
+      <block wx:for="{{sortOptions}}" wx:key="value">
+        <view class="sort-option {{selectedSort === index ? 'selected' : ''}}" 
+              bindtap="selectSort" 
+              data-index="{{index}}">
+          {{item.label}}
+          <image wx:if="{{selectedSort === index}}" src="../../../../assets/icons/check.png" class="check-icon"></image>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

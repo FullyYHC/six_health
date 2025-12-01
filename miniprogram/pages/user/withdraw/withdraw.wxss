@@ -1,0 +1,85 @@
+/* pages/user/withdraw/withdraw.wxss */
+.form-container {
+  padding-bottom: 120rpx;
+}
+
+.balance-section {
+  margin: 20rpx;
+  padding: 40rpx;
+  text-align: center;
+}
+
+.balance-label {
+  font-size: 28rpx;
+  color: #999999;
+  margin-bottom: 20rpx;
+}
+
+.balance-amount {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.form-section {
+  margin: 20rpx;
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+.input-field {
+  border: 1rpx solid #e5e5e5;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+
+.error-text {
+  font-size: 24rpx;
+  color: #fa5151;
+  margin-top: 10rpx;
+}
+
+.account-types {
+  display: flex;
+  justify-content: space-between;
+}
+
+.account-type {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #666666;
+  border: 1rpx solid #e5e5e5;
+  border-radius: 10rpx;
+  margin: 0 10rpx;
+}
+
+.account-type.active {
+  border-color: #07c160;
+  color: #07c160;
+}
+
+.withdraw-section {
+  padding: 40rpx 20rpx;
+}
+
+.withdraw-btn {
+  background-color: #07c160;
+  color: #ffffff;
+  border-radius: 10rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+}

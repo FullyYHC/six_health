@@ -1,0 +1,113 @@
+<!-- pages/snack/demand/detail/detail.wxml -->
+<view class="page-container">
+  <!-- 需求信息 -->
+  <view class="demand-info card">
+    <view class="demand-title">{{demandDetail.title}}</view>
+    <view class="demand-budget">预算：¥{{demandDetail.budget_min}}-{{demandDetail.budget_max}}</view>
+    <view class="demand-date">发布时间：{{demandDetail.created_at}}</view>
+    <view class="demand-status">状态：{{demandDetail.status_text}}</view>
+  </view>
+  
+  <!-- 需求方信息 -->
+  <view class="buyer-info card">
+    <view class="section-title">需求方信息</view>
+    <view class="buyer-details">
+      <image src="{{demandDetail.buyer.avatar || '../../../../assets/icons/user.png'}}" class="buyer-avatar"></image>
+      <view class="buyer-name">{{demandDetail.buyer.nickname}}</view>
+    </view>
+    <view class="contact-info">
+      <view class="contact-item">
+        <text class="contact-label">联系电话：</text>
+        <text>{{demandDetail.contact_info.phone}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 需求描述 -->
+  <view class="demand-description card">
+    <view class="section-title">需求描述</view>
+    <view class="description-content">{{demandDetail.description}}</view>
+  </view>
+  
+  <!-- 零食特有需求 -->
+  <view class="snack-requirements card" wx:if="{{demandDetail.category === 'snack'}}">
+    <view class="section-title">零食需求详情</view>
+    <view class="requirement-item">
+      <text class="requirement-label">时代背景：</text>
+      <text>{{demandDetail.requirements.era_background}}</text>
+    </view>
+    <view class="requirement-item">
+      <text class="requirement-label">地域特征：</text>
+      <text>{{demandDetail.requirements.region}}</text>
+    </view>
+    <view class="requirement-item">
+      <text class="requirement-label">风味口感：</text>
+      <text>{{demandDetail.requirements.flavor.join('、')}}</text>
+    </view>
+    <view class="requirement-item">
+      <text class="requirement-label">数量要求：</text>
+      <text>{{demandDetail.requirements.quantity}}</text>
+    </view>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button class="primary-btn" bindtap="applyForDemand">接取需求</button>
+    <button class="secondary-btn mt-20" bindtap="contactBuyer">联系需求方</button>
+  </view>
+  
+  <!-- 接取需求表单 -->
+  <view class="apply-popup" wx:if="{{showApplyForm}}">
+    <view class="apply-mask" bindtap="closeApplyForm"></view>
+    <view class="apply-content">
+      <view class="apply-header">
+        <text>接取需求</text>
+        <image src="../../../../assets/icons/close.png" class="close-icon" bindtap="closeApplyForm"></image>
+      </view>
+      <scroll-view class="apply-form" scroll-y>
+        <view class="form-item">
+          <view class="item-label required">消息内容</view>
+          <textarea class="textarea-field" 
+                    placeholder="请输入您想对需求方说的话..." 
+                    value="{{applyInfo.message}}"
+                    data-field="message"
+                    bindinput="onApplyInput" />
+          <view class="error-text" wx:if="{{errors.message}}">{{errors.message}}</view>
+        </view>
+        
+        <view class="form-item">
+          <view class="item-label required">详细方案</view>
+          <textarea class="textarea-field" 
+                    placeholder="请输入您的详细方案..." 
+                    value="{{applyInfo.proposal}}"
+                    data-field="proposal"
+                    bindinput="onApplyInput" />
+          <view class="error-text" wx:if="{{errors.proposal}}">{{errors.proposal}}</view>
+        </view>
+        
+        <view class="form-item">
+          <view class="item-label required">报价(元)</view>
+          <input class="input-field" 
+                 type="digit" 
+                 placeholder="请输入报价" 
+                 value="{{applyInfo.quoted_price}}"
+                 data-field="quoted_price"
+                 bindinput="onApplyInput" />
+          <view class="error-text" wx:if="{{errors.quoted_price}}">{{errors.quoted_price}}</view>
+        </view>
+        
+        <view class="form-item">
+          <view class="item-label required">交付天数</view>
+          <input class="input-field" 
+                 type="number" 
+                 placeholder="请输入交付天数" 
+                 value="{{applyInfo.delivery_days}}"
+                 data-field="delivery_days"
+                 bindinput="onApplyInput" />
+          <view class="error-text" wx:if="{{errors.delivery_days}}">{{errors.delivery_days}}</view>
+        </view>
+      </scroll-view>
+      <button class="submit-btn" bindtap="submitApplication">提交申请</button>
+    </view>
+  </view>
+</view>

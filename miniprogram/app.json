@@ -1,0 +1,93 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/snack/list/list",
+    "pages/snack/detail/detail",
+    "pages/snack/publish/publish",
+    "pages/snack/demand/demand",
+    "pages/elderly/list/list",
+    "pages/elderly/detail/detail",
+    "pages/elderly/publish/publish",
+    "pages/elderly/demand/demand",
+    "pages/food/list/list",
+    "pages/food/detail/detail",
+    "pages/food/publish/publish",
+    "pages/food/demand/demand",
+    "pages/vehicle/list/list",
+    "pages/vehicle/detail/detail",
+    "pages/vehicle/publish/publish",
+    "pages/vehicle/demand/demand",
+    "pages/order/list/list",
+    "pages/order/detail/detail",
+    "pages/order/confirm/confirm",
+    "pages/chat/list/list",
+    "pages/chat/room/room",
+    "pages/user/index/index",
+    "pages/user/profile/profile",
+    "pages/user/master/master",
+    "pages/user/verify/verify",
+    "pages/user/my-products/my-products",
+    "pages/user/my-demands/my-demands",
+    "pages/user/wallet/wallet",
+    "pages/auth/login/login",
+    "pages/audit/submit/submit",
+    "pages/audit/detail/detail",
+    "pages/review/submit/submit",
+    "pages/review/detail/detail",
+    "pages/search/result/result",
+    "pages/help/index/index",
+    "pages/help/agreement/agreement",
+    "pages/help/privacy/privacy"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "六味人生",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#3cc51f",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/snack/list/list",
+        "iconPath": "assets/icons/snack.png",
+        "selectedIconPath": "assets/icons/snack-active.png",
+        "text": "零食"
+      },
+      {
+        "pagePath": "pages/elderly/list/list",
+        "iconPath": "assets/icons/elderly.png",
+        "selectedIconPath": "assets/icons/elderly-active.png",
+        "text": "银发"
+      },
+      {
+        "pagePath": "pages/food/list/list",
+        "iconPath": "assets/icons/more.png",
+        "selectedIconPath": "assets/icons/more-active.png",
+        "text": "更多"
+      },
+      {
+        "pagePath": "pages/user/index/index",
+        "iconPath": "assets/icons/user.png",
+        "selectedIconPath": "assets/icons/user-active.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "connectSocket": 10000,
+    "uploadFile": 10000,
+    "downloadFile": 10000
+  },
+  "debug": true
+}

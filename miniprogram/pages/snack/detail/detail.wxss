@@ -1,0 +1,250 @@
+/* pages/snack/detail/detail.wxss */
+.product-swiper {
+  height: 800rpx;
+}
+
+.swiper-image {
+  width: 100%;
+  height: 100%;
+}
+
+.product-info {
+  margin: 20rpx;
+  padding: 30rpx;
+}
+
+.product-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.product-price {
+  font-size: 40rpx;
+  color: #ff6600;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.product-sales {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.seller-info {
+  display: flex;
+  align-items: center;
+  margin: 20rpx;
+  padding: 30rpx;
+}
+
+.seller-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.seller-details {
+  flex: 1;
+}
+
+.seller-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.seller-stats {
+  display: flex;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.stat-item {
+  margin-right: 30rpx;
+}
+
+.arrow-icon {
+  width: 30rpx;
+  height: 30rpx;
+}
+
+.product-detail {
+  margin: 20rpx;
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+}
+
+.product-description {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 40rpx;
+  margin-bottom: 30rpx;
+}
+
+.detail-item {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.detail-label {
+  width: 180rpx;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.other-products {
+  margin: 20rpx;
+  padding: 30rpx;
+}
+
+.horizontal-scroll {
+  white-space: nowrap;
+  padding-bottom: 20rpx;
+}
+
+.products-container {
+  display: inline-block;
+}
+
+.product-card {
+  display: inline-block;
+  width: 200rpx;
+  margin-right: 20rpx;
+  vertical-align: top;
+}
+
+.product-thumb {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.product-card-title {
+  font-size: 24rpx;
+  color: #333333;
+  margin-bottom: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-card-price {
+  font-size: 24rpx;
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background-color: #ffffff;
+  border-top: 1rpx solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.action-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.buy-btn {
+  flex: 2;
+  background-color: #07c160;
+  color: #ffffff;
+  border-radius: 10rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+}
+
+/* 联系卖家弹窗 */
+.contact-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.contact-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.contact-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 20rpx 20rpx 0 0;
+  padding: 40rpx;
+}
+
+.contact-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.close-icon {
+  width: 30rpx;
+  height: 30rpx;
+}
+
+.message-input {
+  width: 100%;
+  height: 200rpx;
+  border: 1rpx solid #e5e5e5;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  margin-bottom: 30rpx;
+  box-sizing: border-box;
+}
+
+.send-btn {
+  background-color: #07c160;
+  color: #ffffff;
+  border-radius: 10rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+}

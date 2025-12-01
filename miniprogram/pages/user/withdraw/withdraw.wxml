@@ -1,0 +1,71 @@
+<!-- pages/user/withdraw/withdraw.wxml -->
+<view class="page-container">
+  <scroll-view class="form-container" scroll-y>
+    <!-- 账户余额 -->
+    <view class="balance-section card">
+      <view class="balance-label">账户余额</view>
+      <view class="balance-amount">¥{{balance}}</view>
+    </view>
+    
+    <!-- 提现金额 -->
+    <view class="form-section card">
+      <view class="section-title">提现金额</view>
+      <view class="form-item">
+        <input class="input-field" 
+               type="digit" 
+               placeholder="请输入提现金额" 
+               value="{{withdrawAmount}}"
+               bindinput="onAmountInput" />
+        <view class="error-text" wx:if="{{errors.withdrawAmount}}">{{errors.withdrawAmount}}</view>
+      </view>
+    </view>
+    
+    <!-- 账户类型 -->
+    <view class="form-section card">
+      <view class="section-title">账户类型</view>
+      <view class="account-types">
+        <view class="account-type {{accountType === 'wechat' ? 'active' : ''}}" 
+              bindtap="selectAccountType" 
+              data-type="wechat">
+          微信
+        </view>
+        <view class="account-type {{accountType === 'alipay' ? 'active' : ''}}" 
+              bindtap="selectAccountType" 
+              data-type="alipay">
+          支付宝
+        </view>
+        <view class="account-type {{accountType === 'bank' ? 'active' : ''}}" 
+              bindtap="selectAccountType" 
+              data-type="bank">
+          银行卡
+        </view>
+      </view>
+    </view>
+    
+    <!-- 账户信息 -->
+    <view class="form-section card">
+      <view class="section-title">账户信息</view>
+      <view class="form-item">
+        <input class="input-field" 
+               placeholder="请输入账户姓名" 
+               value="{{accountInfo.name}}"
+               data-field="name"
+               bindinput="onAccountInput" />
+        <view class="error-text" wx:if="{{errors.name}}">{{errors.name}}</view>
+      </view>
+      <view class="form-item">
+        <input class="input-field" 
+               placeholder="请输入{{accountType === 'wechat' ? '微信号' : accountType === 'alipay' ? '支付宝账号' : '银行卡号'}}" 
+               value="{{accountInfo.account}}"
+               data-field="account"
+               bindinput="onAccountInput" />
+        <view class="error-text" wx:if="{{errors.account}}">{{errors.account}}</view>
+      </view>
+    </view>
+    
+    <!-- 提现按钮 -->
+    <view class="withdraw-section">
+      <button class="withdraw-btn" bindtap="withdraw">确认提现</button>
+    </view>
+  </scroll-view>
+</view>
